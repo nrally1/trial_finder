@@ -29,6 +29,7 @@
         </span>
         <span id="signed-in" hidden>
           <span id="who" class="who"></span>
+          <button type="button" class="ghost" id="show-health">My health details</button>
           <button type="button" class="ghost" id="show-saved">Saved searches</button>
           <button type="button" class="ghost" id="signout">Sign out</button>
         </span>
@@ -50,6 +51,9 @@
         <div class="search-actions">
           <label id="save-wrap" class="check" hidden>
             <input type="checkbox" id="save"> Save this search (encrypted)
+          </label>
+          <label id="use-health-wrap" class="check" hidden>
+            <input type="checkbox" id="use-health" checked> Use my health details
           </label>
           <span class="kbd-hint">Press Enter to search</span>
           <button type="submit" class="primary big" id="go">Find trials</button>
@@ -89,11 +93,44 @@
       </ul>
     </section>
 
+    <section id="health" class="panel accent-panel" hidden>
+      <div class="panel-head">
+        <h2>My health details</h2>
+        <button type="button" class="ghost" id="hide-health">Close</button>
+      </div>
+      <p class="hint">Add what you're comfortable sharing about yourself. When “Use my health details” is ticked on a search,
+        trials whose rules may rule you out are flagged, and still shown, so you can ask the study team.
+        Leave it unticked when you search for someone else. Your details are encrypted, only you can see them, and you can delete them at any time.</p>
+      <form id="health-form">
+        <div class="grid">
+          <label>Year you were born <input id="h-birth-year" type="number" inputmode="numeric" min="1900" max="2100" placeholder="1970"></label>
+          <label>Sex
+            <select id="h-sex"><option value="">Not said</option><option value="female">Female</option><option value="male">Male</option></select>
+          </label>
+        </div>
+        <fieldset class="health-items">
+          <legend>Tick any that apply to you</legend>
+          <div id="h-items" class="health-grid"></div>
+        </fieldset>
+        <div class="health-lists">
+          <label>Other conditions <textarea id="h-conditions" rows="2" maxlength="800" placeholder="For example: high blood pressure, glaucoma"></textarea></label>
+          <label>Medicines you take <textarea id="h-medications" rows="2" maxlength="800" placeholder="For example: metformin, lisinopril"></textarea></label>
+          <label>Allergies <textarea id="h-allergies" rows="2" maxlength="800" placeholder="For example: penicillin"></textarea></label>
+        </div>
+        <p class="hint">Separate items with commas.</p>
+        <div class="row">
+          <button type="submit" class="primary" id="h-save">Save my details</button>
+          <button type="button" class="link danger" id="h-clear">Delete my health details</button>
+          <span id="h-status" class="hint" role="status"></span>
+        </div>
+      </form>
+    </section>
+
     <section id="saved" class="panel" hidden>
       <h2>Saved searches</h2>
       <p class="hint">Saved searches are encrypted. Only you can see them, and you can delete them at any time.</p>
       <ul id="saved-list"></ul>
-      <p><button type="button" class="link danger" id="delete-account">Delete my account and everything saved</button></p>
+      <p><button type="button" class="link danger" id="delete-account">Delete my account, health details and everything saved</button></p>
     </section>
 
     <section id="how" class="how" aria-label="How it works">
@@ -147,6 +184,7 @@
         <button type="button" class="filter" data-filter="likely" aria-pressed="false">Likely</button>
         <button type="button" class="filter" data-filter="possible" aria-pressed="false">Possible</button>
         <button type="button" class="filter" data-filter="unlikely" aria-pressed="false">Probably not</button>
+        <button type="button" class="filter" data-filter="flagged" aria-pressed="false" hidden>May rule you out</button>
       </div>
     </div>
     <section id="results" aria-live="polite"></section>

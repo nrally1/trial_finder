@@ -5,6 +5,7 @@
   --accent: #2457e6; --accent-2: #7c3aed; --accent-ink: #1d47bd; --accent-soft: #eaf0ff;
   --pass: #15803d; --pass-soft: #e7f6ec; --fail: #b42318; --fail-soft: #fdecea;
   --unknown: #a15c07; --unknown-soft: #fff4e0; --note: #475569; --note-soft: #eef2f7;
+  --flag: #c2410c; --flag-soft: #fff1e6;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
   --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px -12px rgba(15, 23, 42, .18);
   --shadow-lg: 0 2px 4px rgba(15, 23, 42, .04), 0 24px 48px -16px rgba(36, 87, 230, .28);
@@ -19,6 +20,7 @@
     --accent: #6d93ff; --accent-2: #b08cff; --accent-ink: #9db5ff; --accent-soft: #1b2850;
     --pass: #4ade80; --pass-soft: #12301f; --fail: #f87171; --fail-soft: #3a1616;
     --unknown: #fbbf24; --unknown-soft: #3a2a0c; --note: #a3b0c6; --note-soft: #1c263c;
+    --flag: #fb923c; --flag-soft: #3a2010;
     --shadow-sm: none; --shadow: 0 8px 24px -12px rgba(0, 0, 0, .6); --shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, .7);
   }
 }
@@ -112,7 +114,7 @@ label input, label select { margin-top: 4px; }
 .search-card textarea { border: 0; box-shadow: none; resize: vertical; min-height: 92px; padding: 12px 14px; font-size: 17px; background: transparent; }
 .search-card textarea:focus { box-shadow: none; }
 .search-actions { display: flex; align-items: center; justify-content: flex-end; gap: 14px; flex-wrap: wrap; padding: 6px 6px 4px 14px; border-top: 1px solid var(--line); }
-.search-actions .check { margin-right: auto; }
+.search-actions .kbd-hint { margin-left: auto; }
 .kbd-hint { font-size: 13px; color: var(--muted); }
 
 .examples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 20px 0 6px; }
@@ -141,6 +143,16 @@ main { max-width: 860px; margin: 0 auto; padding: 0 20px 64px; }
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin: 20px 0; box-shadow: var(--shadow); }
 .panel p { margin: 6px 0; }
 .accent-panel { border-top: 3px solid var(--accent); }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.panel-head h2 { margin: 0; }
+.health-items { border: 0; padding: 0; margin: 16px 0 4px; }
+.health-items legend { padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.health-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px 16px; }
+.health-grid .check { align-items: flex-start; line-height: 1.35; }
+.health-grid .check input { margin-top: 2px; flex: none; }
+.health-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+.health-lists textarea { margin-top: 4px; resize: vertical; }
+#health-form .row { margin-top: 8px; }
 .inline-form { display: grid; gap: 8px; max-width: 420px; margin: 12px 0; }
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .perks { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); }
@@ -208,6 +220,12 @@ details[open] > summary::before { transform: rotate(90deg); }
 .checks .fail .icon { color: var(--fail); background: var(--fail-soft); }
 .checks .unknown .icon { color: var(--unknown); background: var(--unknown-soft); }
 .checks .note .icon { color: var(--note); background: var(--note-soft); }
+.checks .flag .icon { color: var(--flag); background: var(--flag-soft); }
+.checks .flag { background: color-mix(in srgb, var(--flag-soft) 60%, var(--soft)); }
+.trial.flagged::before { background: var(--flag); }
+.flag-banner { margin: 0 0 12px; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: var(--ink-2);
+  background: var(--flag-soft); border: 1px solid color-mix(in srgb, var(--flag) 30%, transparent); border-radius: 10px; }
+.flag-banner strong { color: var(--flag); }
 .checks .fail { background: color-mix(in srgb, var(--fail-soft) 55%, var(--soft)); }
 
 .trial-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }

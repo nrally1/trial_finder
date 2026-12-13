@@ -3,15 +3,17 @@
  * with a reason in plain words. A missing fact never rules a trial out, and
  * location is a note, never a failure.
  *   likely   = every eligibility check passed
- *   possible = nothing ruled it out, but something is unknown
+ *   possible = nothing ruled it out, but something is unknown, or one of the user's
+ *              own health details matches a "who can't join" rule (a flag)
  *   unlikely = a stated fact breaks a rule
  */
 import { findLines, plainWords, splitCriteria } from "./criteria";
+import { healthChecks, type HealthProfile } from "./health";
 import type { PatientProfile } from "./profile";
 import { OPEN_STATUSES, studiesCondition, trialUrl, type Trial } from "./trials";
 import { displayName } from "./vocab";
 
-export type Status = "pass" | "fail" | "unknown" | "note";
+export type Status = "pass" | "fail" | "unknown" | "note" | "flag";
 export type Verdict = "likely" | "possible" | "unlikely";
 export interface Check { name: string; status: Status; reason: string }
 
@@ -19,6 +21,7 @@ export interface MatchResult {
   trial: Trial;
   verdict: Verdict;
   checks: Check[];
+  flags: number;
   nearby_sites: string[];
   plain_inclusion: string[];
   plain_exclusion: string[];
@@ -99,7 +102,7 @@ function checkLocation(p: PatientProfile, t: Trial): [string[], Check | null] {
   return [[], { name: "Location", status: "note", reason: `No sites near ${where}. Sites are in ${countries.slice(0, 4).join(", ") || "places not listed"}.` }];
 }
 
-export function matchTrial(p: PatientProfile, t: Trial): MatchResult {
+export function matchTrial(p: PatientProfile, t: Trial, health: HealthProfile | null = null): MatchResult {
   const criteria = splitCriteria(t.criteria_text);
   const checks: Check[] = [checkStatus(t), checkCondition(p, t), checkAge(p, t), checkSex(p, t)];
   if (p.healthy_volunteer && !t.healthy_volunteers) {
@@ -108,22 +111,23 @@ export function matchTrial(p: PatientProfile, t: Trial): MatchResult {
   const preg = checkPregnancy(p, criteria.exclusion);
   if (preg) checks.push(preg);
   checks.push(...checkOtherTerms(p, criteria.exclusion));
+  if (health) checks.push(...healthChecks(health, criteria.exclusion, p.conditions));
   const [sites, loc] = checkLocation(p, t);
   if (loc) checks.push(loc);
 
   const verdict: Verdict = checks.some((c) => c.status === "fail") ? "unlikely"
-    : checks.some((c) => c.status === "unknown") ? "possible" : "likely";
+    : checks.some((c) => c.status === "unknown" || c.status === "flag") ? "possible" : "likely";
   return {
-    trial: t, verdict, checks, nearby_sites: sites,
+    trial: t, verdict, checks, flags: checks.filter((c) => c.status === "flag").length, nearby_sites: sites,
     plain_inclusion: criteria.inclusion.slice(0, 6).map((l) => plainWords(l)),
     plain_exclusion: criteria.exclusion.slice(0, 6).map((l) => plainWords(l)),
   };
 }
 
-export function rank(p: PatientProfile, trials: Trial[]): MatchResult[] {
+export function rank(p: PatientProfile, trials: Trial[], health: HealthProfile | null = null): MatchResult[] {
   const key = (r: MatchResult) =>
-    RANK[r.verdict] * 1000 + (r.nearby_sites.length ? 100 : 0) + r.checks.filter((c) => c.status === "pass").length;
-  return trials.map((t) => matchTrial(p, t)).sort((a, b) => key(b) - key(a));
+    RANK[r.verdict] * 1000 + (r.flags ? 0 : 200) + (r.nearby_sites.length ? 100 : 0) + r.checks.filter((c) => c.status === "pass").length;
+  return trials.map((t) => matchTrial(p, t, health)).sort((a, b) => key(b) - key(a));
 }
 
 /** The shape sent to the browser. */
@@ -132,7 +136,7 @@ export function toJson(r: MatchResult) {
   return {
     nct_id: t.nct_id, title: t.title, url: trialUrl(t), status: t.status, phases: t.phases,
     interventions: t.interventions.slice(0, 5), summary: t.summary.slice(0, 600),
-    verdict: r.verdict, checks: r.checks, nearby_sites: r.nearby_sites.slice(0, 3),
+    verdict: r.verdict, checks: r.checks, flags: r.flags, nearby_sites: r.nearby_sites.slice(0, 3),
     site_count: t.locations.length, plain_inclusion: r.plain_inclusion, plain_exclusion: r.plain_exclusion,
   };
 }

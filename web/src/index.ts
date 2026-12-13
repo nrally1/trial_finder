@@ -7,6 +7,7 @@
 import { parseWithAI, cleanProfile } from "./ai";
 import { b64url, hmac, open, randomBytes, randomToken, seal, sha256b64 } from "./crypto";
 import { LIMITS, add, prune, take, used } from "./limits";
+import { HEALTH_ITEMS, cleanHealth, isEmptyHealth, withHealth, type HealthProfile } from "./health";
 import { rank, toJson } from "./match";
 import { parseRules } from "./parse";
 import { emptyProfile, summarize, type PatientProfile } from "./profile";
@@ -20,7 +21,7 @@ import APP_JS from "../dist/app.js.txt";
 export interface Env {
   DB: D1Database;
   AI?: Ai;
-  DATA_KEY: string;           // secret: encrypts saved searches and keys the IP hash
+  DATA_KEY: string;           // secret: encrypts saved searches and health details, and keys the IP hash
   SNAPSHOT_URL?: string;      // offline sample used when ClinicalTrials.gov can't be reached
 }
 
@@ -120,7 +121,7 @@ async function findTrials(env: Env, profile: PatientProfile): Promise<{ trials: 
 // ---------------------------------------------------------------- handlers
 
 async function handleMatch(req: Request, env: Env, user: User | null) {
-  const b = await body<{ text?: unknown; profile?: unknown; save?: unknown; label?: unknown }>(req);
+  const b = await body<{ text?: unknown; profile?: unknown; save?: unknown; label?: unknown; use_health?: unknown }>(req);
   const text = typeof b.text === "string" ? b.text.trim().slice(0, MAX_TEXT) : "";
   if (!text && !b.profile) throw new HttpError(400, "Describe the patient first.");
 
@@ -160,8 +161,12 @@ async function handleMatch(req: Request, env: Env, user: User | null) {
       message: "We couldn't tell which condition to search for. Try naming it, for example “type 2 diabetes”." });
   }
 
+  // The user's own health details apply only when they ask, since a search may be for someone else.
+  const health = b.use_health === true && user ? await loadHealth(env, user) : null;
+  const matchProfile = health ? withHealth(profile, health) : profile;
+
   const { trials, source } = await findTrials(env, profile);
-  const results = rank(profile, trials).map(toJson);
+  const results = rank(matchProfile, trials, health).map(toJson);
 
   let saved: string | null = null;
   if (b.save === true && user && text) {
@@ -174,7 +179,36 @@ async function handleMatch(req: Request, env: Env, user: User | null) {
         .bind(saved, user.id, sealed.iv, sealed.data, Date.now()).run();
     }
   }
-  return json({ profile, summary: summarize(profile), parser, ai_note: aiNote, source, results, saved });
+  return json({ profile, summary: summarize(profile), parser, ai_note: aiNote, source, results, saved, used_health: !!health });
+}
+
+async function loadHealth(env: Env, user: User): Promise<HealthProfile | null> {
+  const row = await env.DB.prepare("SELECT iv, data FROM health_profiles WHERE user_id = ?").bind(user.id).first<{ iv: string; data: string }>();
+  if (!row) return null;
+  try { return cleanHealth(await open(env.DATA_KEY, row, user.id)); } catch { return null; }
+}
+
+async function getHealth(env: Env, user: User) {
+  const row = await env.DB.prepare("SELECT updated_at FROM health_profiles WHERE user_id = ?").bind(user.id).first<{ updated_at: number }>();
+  return json({
+    health: await loadHealth(env, user), updated_at: row?.updated_at ?? null,
+    items: HEALTH_ITEMS.map(({ id, label }) => ({ id, label })),
+  });
+}
+
+async function putHealth(req: Request, env: Env, user: User) {
+  const health = cleanHealth(await body(req));
+  if (isEmptyHealth(health)) {
+    await env.DB.prepare("DELETE FROM health_profiles WHERE user_id = ?").bind(user.id).run();
+    return json({ health: null, updated_at: null });
+  }
+  const sealed = await seal(env.DATA_KEY, health, user.id);
+  const now = Date.now();
+  await env.DB.prepare(
+    "INSERT INTO health_profiles (user_id, iv, data, updated_at) VALUES (?, ?, ?, ?) " +
+    "ON CONFLICT(user_id) DO UPDATE SET iv = excluded.iv, data = excluded.data, updated_at = excluded.updated_at",
+  ).bind(user.id, sealed.iv, sealed.data, now).run();
+  return json({ health, updated_at: now });
 }
 
 function hostInfo(req: Request) {
@@ -274,6 +308,7 @@ async function listSaved(env: Env, user: User) {
 async function deleteAccount(env: Env, user: User) {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM saved_searches WHERE user_id = ?").bind(user.id),
+    env.DB.prepare("DELETE FROM health_profiles WHERE user_id = ?").bind(user.id),
     env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(user.id),
     env.DB.prepare("DELETE FROM credentials WHERE user_id = ?").bind(user.id),
     env.DB.prepare("DELETE FROM usage WHERE key IN (?, ?)").bind(`search:user:${user.id}`, `ai:user:${user.id}`),
@@ -300,7 +335,7 @@ async function route(req: Request, env: Env): Promise<Response> {
   // Every state-changing call must come from this site's own pages.
   if (method !== "GET" && method !== "HEAD") {
     if (req.headers.get("Origin") !== url.origin) throw new HttpError(403, "Requests must come from this site.");
-    if (!(req.headers.get("Content-Type") ?? "").startsWith("application/json") && method === "POST") {
+    if (!(req.headers.get("Content-Type") ?? "").startsWith("application/json") && (method === "POST" || method === "PUT")) {
       throw new HttpError(415, "Expected JSON.");
     }
   }
@@ -329,6 +364,12 @@ async function route(req: Request, env: Env): Promise<Response> {
       });
     }
     case "GET /api/saved": return listSaved(env, needUser());
+    case "GET /api/health-profile": return getHealth(env, needUser());
+    case "PUT /api/health-profile": return putHealth(req, env, needUser());
+    case "DELETE /api/health-profile": {
+      await env.DB.prepare("DELETE FROM health_profiles WHERE user_id = ?").bind(needUser().id).run();
+      return json({ health: null, updated_at: null });
+    }
     case "DELETE /api/me": return deleteAccount(env, needUser());
   }
   const m = path.match(/^\/api\/saved\/([\w-]{8,40})$/);

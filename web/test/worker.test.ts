@@ -195,6 +195,46 @@ describe("accounts", () => {
     expect(env.DB.raw.prepare("SELECT name FROM users").all().map((r: any) => r.name)).toEqual(["Other"]);
   });
 
+  it("keeps health details encrypted and flags trials they may rule out, without hiding any", async () => {
+    const { cookie } = await signUp();
+    const put = (body: unknown, c = cookie) => call("/api/health-profile", { method: "PUT", body, cookie: c });
+    const res = await put({ birth_year: 1955, sex: "female", flags: ["kidney", "smoker", "not-a-real-item"], medications: "warfarin, metformin", extra: "dropped" });
+    expect(res.status).toBe(200);
+    const saved = (await res.json() as any).health;
+    expect(saved.flags).toEqual(["kidney", "smoker"]);
+    expect(saved.medications).toEqual(["warfarin", "metformin"]);
+    expect(saved.extra).toBeUndefined();
+    const row = env.DB.raw.prepare("SELECT data FROM health_profiles").get();
+    expect(row.data).not.toMatch(/warfarin|kidney/);
+
+    const text = "Heart failure in Texas";
+    const plain = await (await call("/api/match", { body: { text }, cookie })).json() as any;
+    const used = await (await call("/api/match", { body: { text, use_health: true }, cookie })).json() as any;
+    expect(plain.used_health).toBe(false);
+    expect(used.used_health).toBe(true);
+    expect(used.results.length).toBe(plain.results.length); // flagged trials are still shown
+    expect(plain.results.every((r: any) => r.flags === 0)).toBe(true);
+    const flagged = used.results.filter((r: any) => r.flags > 0);
+    expect(flagged.length).toBeGreaterThan(0);
+    for (const r of flagged) {
+      expect(r.verdict).not.toBe("likely");
+      expect(r.checks.some((c: any) => c.status === "flag" && c.reason.includes("Ask the study team"))).toBe(true);
+    }
+    expect(used.results.findIndex((r: any) => r.flags > 0)).toBeGreaterThanOrEqual(used.results.findIndex((r: any) => r.flags === 0));
+
+    const other = await signUp("Other");
+    expect((await (await call("/api/health-profile", { cookie: other.cookie })).json() as any).health).toBeNull();
+    const otherSearch = await (await call("/api/match", { body: { text, use_health: true }, cookie: other.cookie })).json() as any;
+    expect(otherSearch.used_health).toBe(false);
+    expect((await call("/api/health-profile", { method: "PUT", body: {} })).status).toBe(401);
+
+    expect((await put({})).status).toBe(200); // saving nothing deletes the row
+    expect(env.DB.raw.prepare("SELECT COUNT(*) n FROM health_profiles").get().n).toBe(0);
+    await put({ flags: ["kidney"] });
+    expect((await call("/api/me", { method: "DELETE", cookie })).status).toBe(200);
+    expect(env.DB.raw.prepare("SELECT COUNT(*) n FROM health_profiles").get().n).toBe(0);
+  });
+
   it("needs a session for account pages", async () => {
     expect((await call("/api/saved")).status).toBe(401);
     expect((await call("/api/me", { method: "DELETE" })).status).toBe(401);

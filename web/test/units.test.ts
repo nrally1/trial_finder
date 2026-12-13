@@ -70,3 +70,32 @@ describe("conditions outside the word lists", () => {
     expect(studiesCondition({ conditions: ["Crohn Disease"], title: "x" } as any, "crohn's disease")).toBe(true);
   });
 });
+
+import { cleanHealth, emptyHealth, healthChecks, withHealth } from "../src/health";
+
+describe("health details", () => {
+  const exclusion = [
+    "Current use of anticoagulants such as warfarin",
+    "Severe renal impairment (eGFR < 30)",
+    "Type 1 diabetes",
+  ];
+  it("flags the rules a person's own details match, quoting the rule", () => {
+    const h = { ...emptyHealth(), flags: ["blood_thinners", "kidney", "smoker"], medications: ["Warfarin 5mg"] };
+    const checks = healthChecks(h, exclusion);
+    expect(checks.map((c) => c.name)).toEqual(["Kidney problems", "Take blood thinners", "Your medicine: Warfarin 5mg"]);
+    expect(checks.every((c) => c.status === "flag")).toBe(true);
+    expect(checks[0].reason).toContain("kidney");
+  });
+  it("doesn't flag the condition being searched for", () => {
+    const h = { ...emptyHealth(), conditions: ["type 2 diabetes"] };
+    expect(healthChecks(h, exclusion, ["type 2 diabetes"])).toEqual([]);
+    expect(healthChecks(h, exclusion, ["asthma"]).length).toBe(1);
+  });
+  it("drops unknown fields and odd values, and fills only gaps", () => {
+    const h = cleanHealth({ birth_year: 1800, sex: "other", flags: ["kidney", 3, "x"], allergies: "penicillin; penicillin, latex" }, new Date("2026-06-01"));
+    expect(h).toEqual({ birth_year: null, sex: null, flags: ["kidney"], conditions: [], medications: [], allergies: ["penicillin", "latex"] });
+    const p = withHealth({ conditions: ["asthma"], age: 40, sex: null, pregnant: null, healthy_volunteer: false, city: null, state: null, country: null, other_terms: [] },
+      { ...emptyHealth(), birth_year: 1970, sex: "female", flags: ["pregnant"] }, new Date("2026-06-01"));
+    expect([p.age, p.sex, p.pregnant]).toEqual([40, "female", true]);
+  });
+});

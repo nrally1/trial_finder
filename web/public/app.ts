@@ -1,11 +1,11 @@
 // Browser code for Trial Finder. Built with esbuild into app.js. All page text is set with
 // textContent, so nothing from a trial record can inject HTML.
 
-type Status = "pass" | "fail" | "unknown" | "note";
+type Status = "pass" | "fail" | "unknown" | "note" | "flag";
 interface Check { name: string; status: Status; reason: string }
 interface TrialResult {
   nct_id: string; title: string; url: string; phases: string[]; interventions: string[];
-  verdict: "likely" | "possible" | "unlikely"; checks: Check[]; nearby_sites: string[]; site_count: number;
+  verdict: "likely" | "possible" | "unlikely"; checks: Check[]; flags: number; nearby_sites: string[]; site_count: number;
   plain_inclusion: string[]; plain_exclusion: string[];
 }
 interface Profile {
@@ -14,12 +14,13 @@ interface Profile {
 }
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-const ICON: Record<Status, string> = { pass: "✓", fail: "✗", unknown: "?", note: "i" };
+const ICON: Record<Status, string> = { pass: "✓", fail: "✗", unknown: "?", note: "i", flag: "!" };
 const VERDICT = { likely: "Likely a fit", possible: "Possibly a fit", unlikely: "Probably not a fit" };
 const READER: Record<string, string> = { ai: "Read by AI", rules: "Read by the basic reader", edited: "Your corrections" };
 
 let lastProfile: Profile | null = null;
 let signedIn = false;
+let hasHealth = false;
 
 function el(tag: string, attrs: Record<string, string> = {}, ...children: (Node | string)[]): HTMLElement {
   const node = document.createElement(tag);
@@ -99,7 +100,48 @@ async function refreshAccount() {
   $("signed-out").hidden = signedIn;
   $("save-wrap").hidden = !signedIn;
   $("who").textContent = me.user ? `Signed in as ${me.user.name}` : "";
-  if (!signedIn) $("saved").hidden = true;
+  if (!signedIn) { $("saved").hidden = true; $("health").hidden = true; hasHealth = false; }
+  else await loadHealth();
+  $("use-health-wrap").hidden = !hasHealth;
+}
+
+// ---------------------------------------------------------------- health details
+
+interface Health {
+  birth_year: number | null; sex: string | null; flags: string[];
+  conditions: string[]; medications: string[]; allergies: string[];
+}
+
+async function loadHealth() {
+  try {
+    const data = await api<{ health: Health | null; items: { id: string; label: string }[]; updated_at: number | null }>("/api/health-profile");
+    hasHealth = !!data.health;
+    const box = $("h-items");
+    box.replaceChildren();
+    for (const item of data.items) {
+      const input = el("input", { type: "checkbox", value: item.id }) as HTMLInputElement;
+      input.checked = !!data.health?.flags.includes(item.id);
+      box.append(el("label", { class: "check" }, input, item.label));
+    }
+    const h = data.health;
+    ($("h-birth-year") as HTMLInputElement).value = h?.birth_year ? String(h.birth_year) : "";
+    ($("h-sex") as HTMLSelectElement).value = h?.sex ?? "";
+    ($("h-conditions") as HTMLTextAreaElement).value = h?.conditions.join(", ") ?? "";
+    ($("h-medications") as HTMLTextAreaElement).value = h?.medications.join(", ") ?? "";
+    ($("h-allergies") as HTMLTextAreaElement).value = h?.allergies.join(", ") ?? "";
+    $("h-status").textContent = data.updated_at ? `Last saved ${new Date(data.updated_at).toLocaleDateString()}` : "";
+  } catch { hasHealth = false; }
+}
+
+function healthFromForm(): Health {
+  const v = (id: string) => ($(id) as HTMLInputElement).value.trim();
+  const list = (id: string) => v(id).split(/[,;\n]/).map((x) => x.trim()).filter(Boolean);
+  return {
+    birth_year: v("h-birth-year") ? Number(v("h-birth-year")) : null,
+    sex: v("h-sex") || null,
+    flags: [...document.querySelectorAll<HTMLInputElement>("#h-items input:checked")].map((i) => i.value),
+    conditions: list("h-conditions"), medications: list("h-medications"), allergies: list("h-allergies"),
+  };
 }
 
 async function loadSaved() {
@@ -168,10 +210,17 @@ function renderTrial(t: TrialResult): HTMLElement {
   link.append(svg("0 0 24 24", "ext", "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"));
   const sites = el("p", { class: "sites" }, sitesLabel(t));
   sites.prepend(svg("0 0 24 24", "", "M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"));
-  return el("article", { class: `trial ${t.verdict}`, "data-verdict": t.verdict },
+  const flagged = t.flags > 0;
+  const banner = flagged
+    ? [el("p", { class: "flag-banner" }, el("strong", {}, "May rule you out. "),
+        t.flags === 1 ? "One of your health details matches a rule for who can't join." : `${t.flags} of your health details match rules for who can't join.`,
+        " The trial is still shown so you can ask the study team.")]
+    : [];
+  return el("article", { class: `trial ${t.verdict}${flagged ? " flagged" : ""}`, "data-verdict": t.verdict, "data-flagged": String(flagged) },
     el("div", { class: "trial-head" },
       el("span", { class: `verdict ${t.verdict}` }, VERDICT[t.verdict]),
       el("span", { class: "nct" }, t.nct_id)),
+    ...banner,
     el("h3", {}, link),
     ...(tags.childElementCount ? [tags] : []),
     checks,
@@ -196,7 +245,8 @@ function renderSummary(summary: string) {
 let currentFilter = "all";
 function applyFilter() {
   document.querySelectorAll<HTMLElement>("#results .trial").forEach((card) => {
-    card.hidden = currentFilter !== "all" && card.dataset.verdict !== currentFilter;
+    card.hidden = currentFilter === "flagged" ? card.dataset.flagged !== "true"
+      : currentFilter !== "all" && card.dataset.verdict !== currentFilter;
   });
   document.querySelectorAll<HTMLButtonElement>(".filter").forEach((b) => {
     const on = b.dataset.filter === currentFilter;
@@ -205,17 +255,18 @@ function applyFilter() {
   });
 }
 
-function renderToolbar(results: TrialResult[]) {
-  const n = { likely: 0, possible: 0, unlikely: 0 } as Record<string, number>;
-  for (const t of results) n[t.verdict]++;
+function renderToolbar(results: TrialResult[], usedHealth = false) {
+  const n = { likely: 0, possible: 0, unlikely: 0, flagged: 0 } as Record<string, number>;
+  for (const t of results) { n[t.verdict]++; if (t.flags) n.flagged++; }
   const count = $("count");
   count.replaceChildren(el("strong", {}, String(results.length)), results.length === 1 ? " open trial" : " open trials",
-    n.likely ? ` · ${n.likely} likely a fit` : "");
+    n.likely ? ` · ${n.likely} likely a fit` : "", n.flagged ? ` · ${n.flagged} may rule you out` : "");
   document.querySelectorAll<HTMLButtonElement>(".filter").forEach((b) => {
     const f = b.dataset.filter ?? "all";
-    const label = { all: "All", likely: "Likely", possible: "Possible", unlikely: "Probably not" }[f] ?? f;
+    const label = { all: "All", likely: "Likely", possible: "Possible", unlikely: "Probably not", flagged: "May rule you out" }[f] ?? f;
     b.replaceChildren(label, el("span", { class: "n" }, String(f === "all" ? results.length : n[f] ?? 0)));
     b.disabled = f !== "all" && !n[f];
+    if (f === "flagged") b.hidden = !usedHealth;
   });
   currentFilter = "all";
   applyFilter();
@@ -258,7 +309,8 @@ async function search(profile?: Profile) {
   try {
     const text = ($("description") as HTMLTextAreaElement).value;
     const save = signedIn && ($("save") as HTMLInputElement).checked && !profile;
-    const data = await api("/api/match", "POST", profile ? { profile } : { text, save });
+    const use_health = signedIn && hasHealth && ($("use-health") as HTMLInputElement).checked;
+    const data = await api("/api/match", "POST", profile ? { profile, use_health } : { text, save, use_health });
     lastProfile = data.profile;
     renderSummary(data.summary);
     const reader = $("reader");
@@ -275,7 +327,7 @@ async function search(profile?: Profile) {
     if (data.message) results.append(empty("Tell us a little more", data.message));
     else if (!data.results.length) results.append(empty("No open trials found", "Try another wording, a broader condition or a nearby state."));
     for (const t of data.results as TrialResult[]) results.append(renderTrial(t));
-    renderToolbar(data.message ? [] : data.results);
+    renderToolbar(data.message ? [] : data.results, !!data.used_health);
     $("understood").scrollIntoView({ behavior: "smooth", block: "start" });
     if (data.source === "snapshot") results.append(el("p", { class: "hint" }, "Showing saved sample data because the live registry couldn't be reached."));
     if (data.saved) ($("save") as HTMLInputElement).checked = false;
@@ -320,13 +372,39 @@ $("signin").addEventListener("click", async () => {
   try { await signIn(); await refreshAccount(); } catch (err) { showError(passkeyError(err)); }
 });
 $("signout").addEventListener("click", async () => { await api("/api/auth/logout", "POST", {}); await refreshAccount(); });
+$("show-health").addEventListener("click", () => {
+  const panel = $("health");
+  panel.hidden = !panel.hidden;
+  if (!panel.hidden) { $("saved").hidden = true; panel.scrollIntoView({ behavior: "smooth", block: "start" }); }
+});
+$("hide-health").addEventListener("click", () => { $("health").hidden = true; });
+$("health-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const status = $("h-status");
+  status.textContent = "Saving...";
+  try {
+    const out = await api<{ health: Health | null }>("/api/health-profile", "PUT", healthFromForm());
+    hasHealth = !!out.health;
+    $("use-health-wrap").hidden = !hasHealth;
+    status.textContent = hasHealth ? "Saved. Tick “Use my health details” when you search." : "Nothing to save, so nothing is stored.";
+  } catch (err) { status.textContent = err instanceof Error ? err.message : "Couldn't save."; }
+});
+$("h-clear").addEventListener("click", async () => {
+  if (!confirm("Delete your health details? This can't be undone.")) return;
+  try {
+    await api("/api/health-profile", "DELETE");
+    await loadHealth();
+    $("use-health-wrap").hidden = true;
+    $("h-status").textContent = "Your health details are deleted.";
+  } catch (err) { $("h-status").textContent = err instanceof Error ? err.message : "Couldn't delete."; }
+});
 $("show-saved").addEventListener("click", () => {
   const panel = $("saved");
   panel.hidden = !panel.hidden;
   if (!panel.hidden) loadSaved();
 });
 $("delete-account").addEventListener("click", async () => {
-  if (!confirm("Delete your account and every saved search? This can't be undone.")) return;
+  if (!confirm("Delete your account, your health details and every saved search? This can't be undone.")) return;
   try { await api("/api/me", "DELETE"); await refreshAccount(); } catch (err) { showError(err instanceof Error ? err.message : "Couldn't delete."); }
 });
 

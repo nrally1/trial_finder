@@ -1,5 +1,6 @@
 -- Trial Finder database (Cloudflare D1). No patient descriptions are stored unless a
--- signed-in user ticks "save this search", and then only encrypted (AES-GCM).
+-- signed-in user ticks "save this search", and then only encrypted (AES-GCM). Health
+-- details are stored only if a signed-in user adds them, also encrypted.
 CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY,            -- random, also the passkey user handle
   name TEXT NOT NULL,             -- display name the user picked; no email is collected
@@ -39,6 +40,13 @@ CREATE TABLE IF NOT EXISTS saved_searches (
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS saved_user ON saved_searches(user_id, created_at);
+
+CREATE TABLE IF NOT EXISTS health_profiles (
+  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  iv TEXT NOT NULL,
+  data TEXT NOT NULL,             -- encrypted health details the user chose to add
+  updated_at INTEGER NOT NULL
+);
 
 CREATE TABLE IF NOT EXISTS usage (
   key TEXT NOT NULL,              -- e.g. 'search:ip:<keyed hash>', 'ai:user:<id>', 'ai:neurons'
