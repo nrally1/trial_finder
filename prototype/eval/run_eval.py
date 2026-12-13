@@ -20,8 +20,9 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "app"))
+PROTO = Path(__file__).resolve().parents[1]
+ROOT = PROTO.parent
+sys.path.insert(0, str(PROTO / "app"))
 
 from trialfinder.ctgov import SnapshotClient  # noqa: E402
 from trialfinder.matching import match_trial  # noqa: E402
@@ -121,7 +122,7 @@ if __name__ == "__main__":
     ap.add_argument("--parser", choices=["rules", "llm"], default="rules")
     args = ap.parse_args()
     result = run(args.parser)
-    out = ROOT / "eval" / f"results-{args.parser}"
+    out = PROTO / "eval" / f"results-{args.parser}"
     out.with_suffix(".json").write_text(json.dumps(result, indent=1))
     out.with_suffix(".md").write_text(to_markdown(result))
     print(to_markdown(result))

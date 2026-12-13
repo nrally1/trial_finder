@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Trial Finder</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top"><a class="brand" href="/">Trial Finder</a></header>
+  <main class="prose">
+    <h1>Privacy</h1>
+    <p>Trial Finder is a free portfolio project. It is not a medical service and it is not medical advice.
+      This page says plainly what happens to what you type.</p>
+
+    <h2>What you type</h2>
+    <ul>
+      <li>Your description is used once to search, then discarded. It is not written to our database or to logs.</li>
+      <li>If you are signed in, your description is read by an AI model on Cloudflare Workers AI, which runs on Cloudflare's own network.
+        Cloudflare states that it does not use these requests to train models.</li>
+      <li>We send ClinicalTrials.gov only the condition and, if given, the US state or country. Never your age, sex or the words you typed.</li>
+    </ul>
+
+    <h2>Saved searches</h2>
+    <ul>
+      <li>Nothing is saved unless you are signed in and tick “Save this search”.</li>
+      <li>A saved search is encrypted (AES-256-GCM) before it is stored, and it is tied to your account so no other account can read it.</li>
+      <li>You can delete any saved search, or your whole account, at any time from “Saved searches”. Deleting is immediate.</li>
+    </ul>
+
+    <h2>Your account</h2>
+    <ul>
+      <li>We store the name you pick, your passkey's public key and the date you joined. No email, phone number or password.</li>
+      <li>Your session is a cookie that only this site can read. It lasts 30 days or until you sign out.</li>
+    </ul>
+
+    <h2>Limits and counters</h2>
+    <p>To keep the service free and fair, we count searches per account, or per visitor for people who aren't signed in.
+      Visitors are counted by a one-way keyed hash of the IP address, never the address itself. Counters are deleted after three days.</p>
+
+    <h2>Hosting</h2>
+    <p>The site runs on Cloudflare Workers with a Cloudflare D1 database. There are no ads, no trackers and no analytics scripts.</p>
+
+    <p><a href="/">Back to search</a></p>
+  </main>
+</body>
+</html>

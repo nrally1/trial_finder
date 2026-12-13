@@ -1,0 +1,19 @@
+// Configuration for deploying with Wrangler (`npm run deploy`) or Cloudflare Workers Builds.
+// Everything here fits Cloudflare's free plan.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "trial-finder",
+  "main": "dist/worker.js",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "trial-finder", "database_id": "4fd057aa-14f8-4394-be23-c897b252be18" }
+  ],
+  "ai": { "binding": "AI" },
+  "vars": {
+    "SNAPSHOT_URL": "https://raw.githubusercontent.com/nrally1/trial_finder/main/data/snapshot/trials.json"
+  },
+  // Secret, set with: npx wrangler secret put DATA_KEY  (32 random bytes, base64url)
+  "triggers": { "crons": ["17 4 * * *"] },
+  "observability": { "enabled": true }
+}

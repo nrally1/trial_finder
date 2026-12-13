@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trial Finder: find clinical trials in plain language</title>
+  <meta name="description" content="Describe a patient in your own words and see open clinical trials from ClinicalTrials.gov, with each eligibility rule explained simply.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="notice" role="note">
+    <strong>Not medical advice.</strong> This tool gives general information only.
+    Each study team decides who can join. Please talk with your doctor before acting on anything here.
+  </div>
+
+  <header class="top">
+    <a class="brand" href="/">Trial Finder</a>
+    <nav id="account" aria-label="Account">
+      <span id="signed-out">
+        <button type="button" class="link" id="show-signup">Create account</button>
+        <button type="button" class="secondary" id="signin">Sign in</button>
+      </span>
+      <span id="signed-in" hidden>
+        <span id="who"></span>
+        <button type="button" class="link" id="show-saved">Saved searches</button>
+        <button type="button" class="link" id="signout">Sign out</button>
+      </span>
+    </nav>
+  </header>
+
+  <main>
+    <section id="signup" class="panel" hidden>
+      <h2>Create a free account</h2>
+      <p class="hint">Accounts use a passkey: your phone or computer unlocks it with your face, fingerprint or PIN.
+        There is no password, and we never ask for your email.</p>
+      <form id="signup-form">
+        <label for="signup-name">Name to show on your account</label>
+        <input id="signup-name" maxlength="40" autocomplete="nickname" required>
+        <button type="submit" class="primary">Create account with a passkey</button>
+        <button type="button" class="link" id="hide-signup">Cancel</button>
+      </form>
+      <p class="hint">With an account you get the AI reader (it understands more ways of saying things, in any language),
+        more searches a day, and the option to save searches, encrypted.</p>
+    </section>
+
+    <section id="saved" class="panel" hidden>
+      <h2>Saved searches</h2>
+      <p class="hint">Saved searches are encrypted. Only you can see them, and you can delete them at any time.</p>
+      <ul id="saved-list"></ul>
+      <p><button type="button" class="link danger" id="delete-account">Delete my account and everything saved</button></p>
+    </section>
+
+    <h1>Find a clinical trial</h1>
+    <p class="lead">Describe the patient in your own words: the condition, age, sex and where they live, if you're comfortable sharing.</p>
+
+    <form id="search">
+      <label for="description" class="sr-only">Describe the patient</label>
+      <textarea id="description" rows="4" maxlength="2000"
+        placeholder="I'm a 55 year old woman in Ohio with type 2 diabetes."></textarea>
+      <div class="examples">
+        <span>Try:</span>
+        <button type="button" class="chip">My dad is 78 and has Alzheimer's. We live in New Jersey.</button>
+        <button type="button" class="chip">34F with breast cancer, currently pregnant, living in France</button>
+        <button type="button" class="chip">My daughter is 9 and has asthma. We're in Toronto.</button>
+      </div>
+      <label id="save-wrap" class="check" hidden>
+        <input type="checkbox" id="save"> Save this search to my account (encrypted)
+      </label>
+      <button type="submit" class="primary" id="go">Find trials</button>
+      <p class="hint" id="privacy-line">We don't keep what you type unless you choose to save it. <a href="/privacy">Privacy</a></p>
+    </form>
+
+    <section id="understood" class="panel" hidden>
+      <p><strong>What we understood:</strong> <span id="summary"></span> <span id="reader" class="badge"></span></p>
+      <p id="ai-note" class="hint" hidden></p>
+      <details id="edit">
+        <summary>Not right? Fix it</summary>
+        <form id="edit-form" class="grid">
+          <label>Condition <input id="f-condition" placeholder="e.g. asthma"></label>
+          <label>Age <input id="f-age" type="number" min="0" max="120"></label>
+          <label>Sex
+            <select id="f-sex"><option value="">Not said</option><option value="female">Female</option><option value="male">Male</option></select>
+          </label>
+          <label>Pregnant
+            <select id="f-pregnant"><option value="">Not said</option><option value="yes">Yes</option><option value="no">No</option></select>
+          </label>
+          <label>US state <input id="f-state"></label>
+          <label>Country <input id="f-country"></label>
+          <button type="submit" class="secondary">Search again</button>
+        </form>
+      </details>
+    </section>
+
+    <p id="error" role="alert" hidden></p>
+    <section id="results" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    Trial data from <a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a>,
+    a service of the U.S. National Library of Medicine. Not medical advice. <a href="/privacy">Privacy</a> ·
+    <a href="https://github.com/nrally1/trial_finder" target="_blank" rel="noopener">Source code</a>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

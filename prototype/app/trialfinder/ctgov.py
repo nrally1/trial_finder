@@ -21,7 +21,7 @@ from .profile import PatientProfile
 
 API_URL = "https://clinicaltrials.gov/api/v2/studies"
 OPEN_STATUSES = {"RECRUITING", "NOT_YET_RECRUITING", "ENROLLING_BY_INVITATION"}
-DEFAULT_SNAPSHOT = Path(__file__).resolve().parents[2] / "data" / "snapshot" / "trials.json"
+DEFAULT_SNAPSHOT = Path(__file__).resolve().parents[3] / "data" / "snapshot" / "trials.json"
 
 _UNIT_IN_YEARS = {"year": 1.0, "month": 1 / 12, "week": 1 / 52, "day": 1 / 365, "hour": 1 / 8760,
                   "minute": 1 / 525600}

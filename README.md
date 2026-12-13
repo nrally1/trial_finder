@@ -1,25 +1,27 @@
 # Clinical Trial Finder
 
-Describe a patient's situation in plain words. The app turns that into structured
-criteria, searches recruiting trials on [ClinicalTrials.gov](https://clinicaltrials.gov),
-checks each trial's eligibility rules, and explains the result in simple language.
+A web platform where anyone can describe a patient's situation in plain words and get
+recruiting clinical trials from [ClinicalTrials.gov](https://clinicaltrials.gov), each with a
+plain-language checklist of why it might or might not fit. People can create an account
+with a passkey (no password) to get the AI reader and save searches, encrypted.
+
+It runs entirely on Cloudflare's free plan: one Worker, a D1 database, Workers AI and a daily cron.
 
 > **Not medical advice.** This project gives general information only. Each study team
 > decides who can join a trial. Anyone using it should talk with their doctor first.
-> The app stores no patient data: a description is used for one request and then discarded.
 
-**Example.** Input: *"My dad is 78 and was diagnosed with Alzheimer's. We live in New Jersey."*
+**Example.** Input: *"My dad is 78 and has Alzheimer's. We live in New Jersey."*
 
-The app reads that as *78 years old; male; Alzheimer's disease; New Jersey, United States*,
-then returns ranked trials. Each one has a verdict and a checklist:
+The app reads that as *78 years old; male; Alzheimer's disease; near New Jersey, United States*,
+then returns ranked trials, each with a verdict and a checklist:
 
 ```
-Likely a fit: Study to Test Effects and Safety of RO7568282 in Early Symptomatic Alzheimer's Disease
+Likely a fit: Screening Study to Determine Individuals With Potential Trial Eligibility for Alzheimer's Disease Studies
   ✓ Open to new people: The trial is currently looking for participants.
   ✓ Condition: The trial studies Alzheimer's disease.
   ✓ Age: The trial accepts ages 50 to 90, and you're 78.
   ✓ Sex: The trial is open to all sexes.
-  i Location: No sites in New Jersey, but there are sites in ...
+  ✓ Location: It has 2 site(s) near New Jersey.
   ▸ What the trial asks for, in plain words (inclusion and exclusion, jargon explained)
 ```
 
@@ -27,109 +29,123 @@ Likely a fit: Study to Test Effects and Safety of RO7568282 in Early Symptomatic
 
 | Skill area | Where to look |
 |---|---|
-| Full-stack | FastAPI backend, dependency-free web page, Docker image, free-tier deploy config, CI |
-| AI engineering | LLM parser with a strict JSON schema (tool use), safe fallback, provider behind an interface |
-| Data / ML | Hand-labelled eval set; parsing, retrieval and matching measured separately |
+| Full-stack | TypeScript Worker API, D1 (SQLite) schema, passkey accounts, sessions, rate limits, vanilla TS front end, CI |
+| Security and privacy | Hand-written WebAuthn verification, AES-GCM encryption at rest, hashed session tokens and IPs, strict CSP, opt-in storage |
+| AI engineering | LLM reader with a JSON schema, output validation, daily AI budget, automatic fallback to rules |
+| Data / ML | Hand-labelled eval set; parsing, retrieval and matching measured separately, run in CI |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    U[Plain-language description] --> P{Parser}
-    P -->|ANTHROPIC_API_KEY set| L[LLM parser<br/>Claude + JSON schema]
-    P -->|default, free| R[Rule-based parser<br/>regex + word lists]
+    U[Browser] -->|POST /api/match| W[Cloudflare Worker]
+    W --> A{Signed in and<br/>AI budget left?}
+    A -->|yes| L[Workers AI<br/>Llama 3.3 70B, JSON schema]
+    A -->|no| R[Rule-based reader<br/>regex + word lists]
     L -. on any error .-> R
-    L --> PP[PatientProfile]
-    R --> PP
-    PP --> S[Search<br/>ClinicalTrials.gov API v2]
-    S -. if unreachable .-> SN[Saved snapshot<br/>same API v2 shape]
+    L --> P[Patient profile]
+    R --> P
+    P --> S[ClinicalTrials.gov API v2<br/>only condition + place sent]
+    S -. if unreachable .-> SN[Saved snapshot]
     S --> M[Matcher<br/>status, condition, age, sex,<br/>pregnancy, location]
     SN --> M
-    M --> E[Plain-language checklist<br/>+ simplified criteria]
-    E --> UI[Web page]
+    M --> E[Plain-language checklist]
+    W <--> D[(D1: users, passkeys,<br/>sessions, encrypted saves,<br/>usage counters)]
+    C[Daily cron] --> D
 ```
 
-| File | Job |
+| Path | Job |
 |---|---|
-| `app/trialfinder/profile.py` | `PatientProfile`, the one typed model every step shares |
-| `app/trialfinder/parsing.py` | `RuleBasedParser` and `LLMParser`, same interface |
-| `app/trialfinder/ctgov.py` | Live API client, snapshot client, `Trial` model |
-| `app/trialfinder/criteria.py` | Splits free-text criteria into inclusion and exclusion, rewrites jargon |
-| `app/trialfinder/matching.py` | One check per rule, each with a plain-words reason, then a verdict |
-| `app/trialfinder/api.py` | `POST /api/match`, `GET /api/health`, serves the page |
-| `app/trialfinder/static/` | The web page (plain HTML, CSS, JS; no build step) |
-| `eval/` | Labelled cases and the scoring script |
+| `web/src/index.ts` | Router, security headers, search flow, account and saved-search API |
+| `web/src/parse.ts`, `profile.ts`, `vocab.ts` | Rule-based reader |
+| `web/src/ai.ts` | AI reader: prompt, JSON schema, validation, fallback |
+| `web/src/trials.ts`, `criteria.ts`, `match.ts` | Registry client, criteria simplifier, matcher |
+| `web/src/webauthn.ts` | Passkey registration and sign-in checks (CBOR, COSE keys, signatures) |
+| `web/src/crypto.ts` | AES-GCM sealing, hashing, tokens |
+| `web/src/limits.ts` | Per-account and per-visitor daily limits, cleanup |
+| `web/public/` | Pages, styles and the browser script |
+| `web/schema.sql` | Database tables |
+| `web/test/` | Worker tests (with a fake passkey authenticator) and the eval |
+| `eval/cases.json` | Labelled eval cases, shared by both versions |
+| `prototype/` | The first version: Python + FastAPI, kept for comparison |
 
 ### Design choices
 
-- **Two parsers behind one interface.** The rule-based parser is free, offline and
-  deterministic, so the app and CI run with no API key. The LLM parser handles phrasing that
-  word lists miss (other languages, "my grandmother (91)"), and falls back to the rules on any error.
-- **Structured output, not free text.** The LLM must call a tool whose input schema is generated from
-  `PatientProfile`, so its output is validated by Pydantic before anything else sees it.
+- **Two readers, one profile.** The rule-based reader is free and deterministic, so the app keeps
+  working with no AI at all. The AI reader handles phrasing word lists miss (other languages,
+  "my grandmother (91)"), and its output is checked field by field before use. Signed-out visitors
+  get the rule-based reader; the AI is for accounts, inside a daily budget kept under the free allowance.
 - **Three verdicts, not a score.** *Likely* (every rule passed), *possible* (nothing ruled it out,
-  something unknown), *unlikely* (a stated fact breaks a rule). A missing fact never rules a
-  trial out, because a false "no" costs a patient more than a false "maybe".
+  something unknown), *unlikely* (a stated fact breaks a rule). A missing fact never rules a trial
+  out, because a false "no" costs a patient more than a false "maybe".
 - **Location is a note, never a failure.** Distance is a practical question, not an eligibility rule.
-- **Every check explains itself.** Each verdict comes with the reasons, so a user can see why.
-- **Privacy by default.** No database, no logging of descriptions, no access log.
+- **Users can correct the reading.** "Not right? Fix it" resends an edited profile, so a misread never
+  traps anyone.
+
+### Privacy and security
+
+- Descriptions are used for one request and then thrown away, unless a signed-in user ticks
+  *Save this search*. Saved searches are encrypted with AES-256-GCM, bound to the user's id.
+- Only the condition and place go to ClinicalTrials.gov. Age, sex and the description stay in the Worker.
+- Accounts use passkeys, so there are no passwords to leak. Session tokens and visitor IPs are stored
+  only as hashes. Users can delete their account and everything in it from the page.
+- Strict Content Security Policy, same-origin checks on every write, no third-party scripts.
+- The plain-language privacy policy is at `/privacy`.
 
 ## Evaluation
 
 `eval/cases.json` holds 26 hand-written descriptions, each with the expected profile and a label
-for every trial in the snapshot for that condition (104 patient-trial pairs). Labels were written
-by hand from each trial's age, sex and pregnancy rules. Six cases are deliberately hard
-(Spanish, abbreviations, ages in brackets) to show where rules stop working.
+for every snapshot trial for that condition (104 patient-trial pairs). Labels were written by hand
+from each trial's age, sex and pregnancy rules. Six cases are deliberately hard (Spanish,
+abbreviations, ages in brackets). The TypeScript port scores the same as the Python prototype,
+and CI runs the eval on every push.
 
-```bash
-python eval/run_eval.py                # rule-based parser
-python eval/run_eval.py --parser llm   # Claude parser (needs ANTHROPIC_API_KEY)
-```
-
-Results with the rule-based parser (from `eval/results-rules.md`):
-
-| Measure | Score |
+| Measure (rule-based reader) | Score |
 |---|---|
 | Parsing, all fields | 97% |
 | Retrieval recall | 96% |
 | Matching, matcher alone (expected profile) | 100% accuracy |
 | Matching, end to end (parsed profile) | 97% accuracy, 95% precision, 100% recall |
 
-All end-to-end errors trace back to parsing misses on the hard cases, which is exactly the gap the LLM
-parser is there to close. The matcher scores 100% because the labels cover the same structured rules it
-checks; free-text criteria (lab values, prior treatments) are outside what the labels test.
+Every end-to-end error traces back to parsing misses on the hard cases, which is the gap the AI
+reader is there to close. The matcher scores 100% because the labels cover the same structured
+rules it checks; free-text criteria (lab values, prior treatments) are outside what the labels test.
 
-## Run it
+## Run it locally
 
 ```bash
-pip install -r requirements-dev.txt
-PYTHONPATH=app uvicorn trialfinder.api:app --reload    # http://localhost:8000
-pytest -q                                              # 34 tests
+cd web
+npm install
+npm test            # 24 tests: worker, passkeys, encryption, limits, eval
+npm run typecheck
+npm run build       # bundles the worker into dist/
 ```
 
-| Setting | Effect |
-|---|---|
-| `ANTHROPIC_API_KEY` | Optional. Turns on the LLM parser. |
-| `TRIAL_FINDER_MODEL` | Optional. Which Claude model the parser uses. |
-| `TRIAL_FINDER_DATA=snapshot` | Use the saved snapshot instead of the live API. |
+## Deploy your own (free)
 
-## Deploy for free
+```bash
+cd web
+npx wrangler d1 create trial-finder        # put the id in wrangler.jsonc
+npx wrangler d1 execute trial-finder --remote --file schema.sql
+npx wrangler secret put DATA_KEY           # 32 random bytes, base64url
+npm run deploy
+```
 
-The repo includes a `Dockerfile` and a `render.yaml`. On [Render](https://render.com)'s free tier:
-New, then Blueprint, then pick this repo. It also runs as a Docker Space on Hugging Face.
+Or connect the repo in Cloudflare's dashboard (Workers Builds) with `web` as the root directory,
+and every push to `main` deploys.
 
 ## Data
 
 Trial data comes from the public ClinicalTrials.gov API v2. `data/snapshot/trials.json` holds 24
-recruiting trials across six conditions (saved 2026-12-13) for tests, the eval set and offline use.
-`python scripts/refresh_snapshot.py` updates it from the live API.
+recruiting trials across six conditions for tests, the eval set and as a fallback when the live API
+can't be reached. `python prototype/scripts/refresh_snapshot.py` updates it.
 
 ## Limitations and next steps
 
 - Free-text criteria such as lab values and prior treatments are shown in plain words but not checked.
-  Next step: have the LLM extract those rules per trial and evaluate them against the profile.
+  Next step: have the AI extract those rules per trial and check them against the profile.
 - Location matching is by state or country; distance by ZIP code would need a geocoder.
-- Grow the eval set and add an LLM-parser results column.
+- Grow the eval set and add an AI-reader results column.
 
 ## License
 

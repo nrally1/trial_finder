@@ -11,7 +11,7 @@ from pathlib import Path
 
 import httpx
 
-PATH = Path(__file__).resolve().parents[1] / "data" / "snapshot" / "trials.json"
+PATH = Path(__file__).resolve().parents[2] / "data" / "snapshot" / "trials.json"
 
 data = json.loads(PATH.read_text())
 ids = [s["protocolSection"]["identificationModule"]["nctId"] for s in data["studies"]]
