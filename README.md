@@ -7,6 +7,8 @@ with a passkey (no password) to get the AI reader and save searches, encrypted.
 
 It runs entirely on Cloudflare's free plan: one Worker, a D1 database, Workers AI and a daily cron.
 
+**Try it: [trial-finder.spatialplatforms.workers.dev](https://trial-finder.spatialplatforms.workers.dev)**
+
 > **Not medical advice.** This project gives general information only. Each study team
 > decides who can join a trial. Anyone using it should talk with their doctor first.
 
