@@ -154,6 +154,16 @@ describe("accounts", () => {
     expect(ai.calls.length).toBe(1);
   });
 
+  it("searches for conditions outside the word lists instead of swapping in another", async () => {
+    env.AI = fakeAI({ conditions: ["Scoliosis"], age: 96, sex: "male", pregnant: null, healthy_volunteer: false, city: null, state: null, country: null, other_terms: [] }) as any;
+    const { cookie } = await signUp();
+    const data = await (await call("/api/match", { body: { text: "96 year old male with scoliosis" }, cookie })).json() as any;
+    expect(data.profile.conditions).toEqual(["scoliosis"]);
+    expect(decodeURIComponent(liveCalls[0])).toContain('query.cond="scoliosis"');
+    const plain = await (await call("/api/match", { body: { text: "96 year old male with scoliosis" } })).json() as any;
+    expect(plain.profile.conditions).toEqual(["scoliosis"]);
+  });
+
   it("falls back to the basic reader when AI fails", async () => {
     env.AI = fakeAI(new Error("quota")) as any;
     const { cookie } = await signUp();

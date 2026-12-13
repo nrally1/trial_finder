@@ -8,7 +8,7 @@
  */
 import { findLines, plainWords, splitCriteria } from "./criteria";
 import type { PatientProfile } from "./profile";
-import { OPEN_STATUSES, trialConditions, trialUrl, type Trial } from "./trials";
+import { OPEN_STATUSES, studiesCondition, trialUrl, type Trial } from "./trials";
 import { displayName } from "./vocab";
 
 export type Status = "pass" | "fail" | "unknown" | "note";
@@ -38,8 +38,7 @@ function checkStatus(t: Trial): Check {
 
 function checkCondition(p: PatientProfile, t: Trial): Check {
   if (!p.conditions.length) return { name: "Condition", status: "unknown", reason: "We couldn't tell which condition you have." };
-  const theirs = new Set(trialConditions(t));
-  const shared = p.conditions.filter((c) => theirs.has(c)).sort();
+  const shared = p.conditions.filter((c) => studiesCondition(t, c)).sort();
   if (shared.length) return { name: "Condition", status: "pass", reason: `The trial studies ${shared.map(displayName).join(", ")}.` };
   return { name: "Condition", status: "unknown", reason: `The trial lists ${t.conditions.slice(0, 3).join(", ")}, which may or may not match yours.` };
 }

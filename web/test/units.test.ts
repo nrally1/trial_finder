@@ -3,6 +3,8 @@ import { cleanProfile } from "../src/ai";
 import { open, seal, fromB64url, b64url } from "../src/crypto";
 import { decodeCbor, derToRaw } from "../src/webauthn";
 import { emptyProfile } from "../src/profile";
+import { parseRules } from "../src/parse";
+import { studiesCondition } from "../src/trials";
 import { cbor } from "./fakes";
 
 describe("crypto", () => {
@@ -34,7 +36,11 @@ describe("cbor and signatures", () => {
 
 describe("cleaning AI answers", () => {
   const rules = { ...emptyProfile(), state: "Texas", country: "United States" };
-  it("keeps only known conditions and maps free text", () => {
+  it("keeps conditions outside the word lists instead of forcing a known one", () => {
+    const p = cleanProfile({ conditions: ["Scoliosis", "T2DM", "my  lupus!"] }, emptyProfile());
+    expect(p.conditions).toEqual(["scoliosis", "type 2 diabetes", "lupus"]);
+  });
+  it("maps free text to known conditions", () => {
     const p = cleanProfile({ conditions: ["T2DM"], age: 130, sex: "robot", country: "usa" }, emptyProfile());
     expect(p.conditions).toEqual(["type 2 diabetes"]);
     expect(p.age).toBeNull();
@@ -46,5 +52,21 @@ describe("cleaning AI answers", () => {
     expect(p.state).toBe("Texas");
     expect(p.pregnant).toBeNull();
     expect(p.country).toBe("United States");
+  });
+});
+
+describe("conditions outside the word lists", () => {
+  it("rules reader picks up the words after 'with' or 'has'", () => {
+    expect(parseRules("96 year old male with scoliosis").conditions).toEqual(["scoliosis"]);
+    expect(parseRules("My mom has a rare kidney disease and lives in Ohio").conditions).toEqual(["rare kidney disease"]);
+    expect(parseRules("I'm 40 and have multiple sclerosis, near Boston").conditions).toEqual(["multiple sclerosis"]);
+    expect(parseRules("My dad is 78 and has Alzheimer's.").conditions).toEqual(["alzheimer's disease"]);
+    expect(parseRules("I'm 30, healthy, in Texas").conditions).toEqual([]);
+  });
+  it("a trial studies a free-text condition when its words appear", () => {
+    const t = { conditions: ["Adolescent Idiopathic Scoliosis"], title: "Bracing study" } as any;
+    expect(studiesCondition(t, "scoliosis")).toBe(true);
+    expect(studiesCondition(t, "crohn's disease")).toBe(false);
+    expect(studiesCondition({ conditions: ["Crohn Disease"], title: "x" } as any, "crohn's disease")).toBe(true);
   });
 });

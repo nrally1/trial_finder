@@ -56,6 +56,48 @@ export function findPregnant(text: string): boolean | null {
   return null;
 }
 
+const FILLER = /^(?:a|an|the|my|his|her|their|our|some|been|being|got|recently|newly|just|already|diagnosed|with|of)\s+/;
+const NOT_CONDITIONS = new Set([
+  "me", "him", "her", "them", "us", "it", "kids", "children", "family", "pain", "problems", "issues",
+  "a condition", "condition", "disease", "illness", "health problems", "no symptoms", "symptoms",
+]);
+
+/**
+ * Turns a condition name the registry doesn't know us for into a clean search term:
+ * lower case, plain characters, no leading filler words. Returns null for junk.
+ */
+export function cleanConditionTerm(raw: string): string | null {
+  let s = raw.toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}' -]+/gu, " ").replace(/\s+/g, " ").trim();
+  for (let i = 0; i < 4 && FILLER.test(s); i++) s = s.replace(FILLER, "");
+  s = s.slice(0, 60).trim();
+  if (s.length < 3 || NOT_CONDITIONS.has(s) || /^\d/.test(s)) return null;
+  return s;
+}
+
+/** Known conditions win; otherwise the cleaned term itself is the condition. */
+export function canonicalConditions(names: string[]): string[] {
+  const out: string[] = [];
+  for (const n of names) {
+    const known = findConditions(n);
+    if (known.length) out.push(...known);
+    else {
+      const free = cleanConditionTerm(n);
+      if (free) out.push(free);
+    }
+  }
+  return [...new Set(out)];
+}
+
+// "with scoliosis", "has a rare kidney disease", "diagnosed with lupus, and lives in Ohio"
+const FREE_CONDITION =
+  /\b(?:diagnosed with|suffers? from|suffering from|living with|lives with|has|have|having|with)\s+([\p{L}' -]{3,60}?)(?=\s*(?:[,.;:!?()]|$|\band\b|\bbut\b|\bin\b|\bfrom\b|\bnear\b|\bfor\b|\bsince\b|\bwho\b|\bthat\b|\bwe\b|\bi\b|\bliving\b|\blives?\b|\bage\b|\baged\b|\b\d))/u;
+
+/** Last resort for conditions outside the word lists: the words after "with" or "has". */
+export function findFreeCondition(text: string): string | null {
+  const m = text.toLowerCase().match(FREE_CONDITION);
+  return m ? cleanConditionTerm(m[1]) : null;
+}
+
 /** Canonical condition names mentioned in the text, in order of appearance. */
 export function findConditions(text: string): string[] {
   const lowered = text.toLowerCase();
@@ -151,7 +193,9 @@ function findOtherTerms(text: string, conditions: string[]): string[] {
 }
 
 export function parseRules(text: string): PatientProfile {
-  const conditions = findConditions(text);
+  const known = findConditions(text);
+  const free = known.length ? null : findFreeCondition(text);
+  const conditions = free ? [free] : known;
   const lowered = text.toLowerCase();
   return {
     ...emptyProfile(),

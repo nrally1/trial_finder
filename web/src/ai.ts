@@ -3,9 +3,9 @@
  * using JSON mode so the answer always fits the profile shape. Any failure, or an
  * exhausted budget, falls back to the rule-based parser, so search never breaks.
  */
-import { parseRules, findConditions } from "./parse";
+import { parseRules, canonicalConditions } from "./parse";
 import { emptyProfile, type PatientProfile } from "./profile";
-import { CONDITIONS, COUNTRIES, US_STATES } from "./vocab";
+import { COUNTRIES, US_STATES } from "./vocab";
 
 export const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 // Workers AI price for this model, in neurons per token (input, output).
@@ -15,7 +15,9 @@ const SYSTEM =
   "You extract structured facts from a short message where someone describes a patient " +
   "(themselves or a relative) to find clinical trials. The message may be in any language. " +
   "Only record facts that are stated or clearly implied. Never guess age, sex or pregnancy; use null when unsure. " +
-  "For conditions, use names from the allowed list only; put anything else (treatments, other illnesses) in other_terms, in English. " +
+  "For conditions, list every illness or diagnosis the patient has, using its standard English medical name " +
+  "(for example scoliosis, lupus, multiple sclerosis). Never list a condition the message doesn't mention. " +
+  "Put treatments and medicines in other_terms, in English. " +
   "Use full US state names and English country names. If the patient is a relative, describe the relative, not the writer.";
 
 const nullable = (type: string, extra: object = {}) => ({ anyOf: [{ type, ...extra }, { type: "null" }] });
@@ -23,7 +25,7 @@ const nullable = (type: string, extra: object = {}) => ({ anyOf: [{ type, ...ext
 export const SCHEMA = {
   type: "object",
   properties: {
-    conditions: { type: "array", items: { type: "string", enum: Object.keys(CONDITIONS) } },
+    conditions: { type: "array", items: { type: "string" }, maxItems: 5 },
     age: nullable("integer"),
     sex: nullable("string", { enum: ["female", "male"] }),
     pregnant: nullable("boolean"),
@@ -54,9 +56,8 @@ function normalizeCountry(v: string | null): string | null {
 export function cleanProfile(raw: any, rules: PatientProfile): PatientProfile {
   const p = emptyProfile();
   const listed = Array.isArray(raw?.conditions) ? raw.conditions.filter((c: unknown) => typeof c === "string") : [];
-  const known = listed.filter((c: string) => c in CONDITIONS);
-  const mapped = known.length ? known : findConditions(listed.join(" ; "));
-  p.conditions = [...new Set<string>(mapped.length ? mapped : rules.conditions)].slice(0, 5);
+  const mapped = canonicalConditions(listed.slice(0, 5));
+  p.conditions = (mapped.length ? mapped : rules.conditions).slice(0, 5);
   const age = typeof raw?.age === "number" && raw.age >= 0 && raw.age < 125 ? Math.floor(raw.age) : null;
   p.age = age ?? rules.age;
   p.sex = raw?.sex === "female" || raw?.sex === "male" ? raw.sex : rules.sex;

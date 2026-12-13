@@ -1,5 +1,6 @@
 /** ClinicalTrials.gov API v2: fetch recruiting studies and turn them into a small Trial model. */
 import { findConditions } from "./parse";
+import { CONDITIONS } from "./vocab";
 import type { PatientProfile } from "./profile";
 
 export const API_URL = "https://clinicaltrials.gov/api/v2/studies";
@@ -65,6 +66,17 @@ export function trialConditions(t: Trial): string[] {
   return findConditions([...t.conditions, t.title].join(" ; "));
 }
 
+/**
+ * Does the trial study this condition? Known conditions use the word lists; any other
+ * condition passes when every word of it (3+ letters) appears in the trial's conditions or title.
+ */
+export function studiesCondition(t: Trial, condition: string): boolean {
+  if (condition in CONDITIONS) return trialConditions(t).includes(condition);
+  const hay = [...t.conditions, t.title].join(" ; ").toLowerCase();
+  const words = condition.split(/[\s-]+/).filter((w) => w.length >= 3).map((w) => w.replace(/'s$/, ""));
+  return words.length > 0 && words.every((w) => hay.includes(w));
+}
+
 const FIELDS = [
   "NCTId", "BriefTitle", "OverallStatus", "BriefSummary", "Condition", "Phase", "InterventionName",
   "InterventionType", "EligibilityCriteria", "HealthyVolunteers", "Sex", "MinimumAge", "MaximumAge",
@@ -102,6 +114,6 @@ export function searchSnapshot(trials: Trial[], profile: PatientProfile, limit =
   const wanted = new Set(profile.conditions);
   if (!wanted.size) return [];
   return trials
-    .filter((t) => OPEN_STATUSES.has(t.status) && trialConditions(t).some((c) => wanted.has(c)))
+    .filter((t) => OPEN_STATUSES.has(t.status) && [...wanted].some((c) => studiesCondition(t, c)))
     .slice(0, limit);
 }
