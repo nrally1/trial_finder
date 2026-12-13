@@ -5,42 +5,88 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trial Finder: find clinical trials in plain language</title>
   <meta name="description" content="Describe a patient in your own words and see open clinical trials from ClinicalTrials.gov, with each eligibility rule explained simply.">
+  <meta name="theme-color" content="#2457e6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232457e6'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <div class="notice" role="note">
-    <strong>Not medical advice.</strong> This tool gives general information only.
-    Each study team decides who can join. Please talk with your doctor before acting on anything here.
+    <svg class="notice-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="6.3" r="1.1" fill="currentColor"/></svg>
+    <span><strong>Not medical advice.</strong> This tool gives general information only.
+    Each study team decides who can join. Please talk with your doctor before acting on anything here.</span>
   </div>
 
   <header class="top">
-    <a class="brand" href="/">Trial Finder</a>
-    <nav id="account" aria-label="Account">
-      <span id="signed-out">
-        <button type="button" class="link" id="show-signup">Create account</button>
-        <button type="button" class="secondary" id="signin">Sign in</button>
-      </span>
-      <span id="signed-in" hidden>
-        <span id="who"></span>
-        <button type="button" class="link" id="show-saved">Saved searches</button>
-        <button type="button" class="link" id="signout">Sign out</button>
-      </span>
-    </nav>
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="Trial Finder home">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Trial Finder</span>
+      </a>
+      <nav id="account" aria-label="Account">
+        <span id="signed-out">
+          <button type="button" class="ghost" id="signin">Sign in</button>
+          <button type="button" class="primary small" id="show-signup">Create free account</button>
+        </span>
+        <span id="signed-in" hidden>
+          <span id="who" class="who"></span>
+          <button type="button" class="ghost" id="show-saved">Saved searches</button>
+          <button type="button" class="ghost" id="signout">Sign out</button>
+        </span>
+      </nav>
+    </div>
   </header>
 
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Live from ClinicalTrials.gov</p>
+      <h1>Find a clinical trial,<br><span class="grad">explained in plain words</span></h1>
+      <p class="lead">Describe the patient the way you'd say it: the condition, age, sex and where they live, if you're comfortable sharing.
+        Every open study is checked, rule by rule, against what you wrote.</p>
+
+      <form id="search" class="search-card">
+        <label for="description" class="sr-only">Describe the patient</label>
+        <textarea id="description" rows="3" maxlength="2000"
+          placeholder="I'm a 55 year old woman in Ohio with type 2 diabetes."></textarea>
+        <div class="search-actions">
+          <label id="save-wrap" class="check" hidden>
+            <input type="checkbox" id="save"> Save this search (encrypted)
+          </label>
+          <span class="kbd-hint">Press Enter to search</span>
+          <button type="submit" class="primary big" id="go">Find trials</button>
+        </div>
+      </form>
+
+      <div class="examples">
+        <span class="examples-label">Try an example:</span>
+        <button type="button" class="chip">My dad is 78 and has Alzheimer's. We live in New Jersey.</button>
+        <button type="button" class="chip">34F with breast cancer, currently pregnant, living in France</button>
+        <button type="button" class="chip">My daughter is 9 and has asthma. We're in Toronto.</button>
+      </div>
+      <p class="hint center" id="privacy-line">
+        <svg class="mini-icon" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5 3.5 4v5c0 4.1 2.8 7.9 6.5 9 3.7-1.1 6.5-4.9 6.5-9V4L10 1.5Z"/></svg>
+        We don't keep what you type unless you choose to save it. <a href="/privacy">Privacy</a>
+      </p>
+    </div>
+  </section>
+
   <main>
-    <section id="signup" class="panel" hidden>
+    <section id="signup" class="panel accent-panel" hidden>
       <h2>Create a free account</h2>
       <p class="hint">Accounts use a passkey: your phone or computer unlocks it with your face, fingerprint or PIN.
         There is no password, and we never ask for your email.</p>
-      <form id="signup-form">
+      <form id="signup-form" class="inline-form">
         <label for="signup-name">Name to show on your account</label>
         <input id="signup-name" maxlength="40" autocomplete="nickname" required>
-        <button type="submit" class="primary">Create account with a passkey</button>
-        <button type="button" class="link" id="hide-signup">Cancel</button>
+        <div class="row">
+          <button type="submit" class="primary">Create account with a passkey</button>
+          <button type="button" class="ghost" id="hide-signup">Cancel</button>
+        </div>
       </form>
-      <p class="hint">With an account you get the AI reader (it understands more ways of saying things, in any language),
-        more searches a day, and the option to save searches, encrypted.</p>
+      <ul class="perks">
+        <li>The AI reader, which understands more ways of saying things, in any language</li>
+        <li>More searches a day</li>
+        <li>Saved searches, encrypted so only you can read them</li>
+      </ul>
     </section>
 
     <section id="saved" class="panel" hidden>
@@ -50,28 +96,30 @@
       <p><button type="button" class="link danger" id="delete-account">Delete my account and everything saved</button></p>
     </section>
 
-    <h1>Find a clinical trial</h1>
-    <p class="lead">Describe the patient in your own words: the condition, age, sex and where they live, if you're comfortable sharing.</p>
-
-    <form id="search">
-      <label for="description" class="sr-only">Describe the patient</label>
-      <textarea id="description" rows="4" maxlength="2000"
-        placeholder="I'm a 55 year old woman in Ohio with type 2 diabetes."></textarea>
-      <div class="examples">
-        <span>Try:</span>
-        <button type="button" class="chip">My dad is 78 and has Alzheimer's. We live in New Jersey.</button>
-        <button type="button" class="chip">34F with breast cancer, currently pregnant, living in France</button>
-        <button type="button" class="chip">My daughter is 9 and has asthma. We're in Toronto.</button>
+    <section id="how" class="how" aria-label="How it works">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>Describe the patient</h3>
+        <p>Write it however you like. Age, condition and location help the most.</p>
       </div>
-      <label id="save-wrap" class="check" hidden>
-        <input type="checkbox" id="save"> Save this search to my account (encrypted)
-      </label>
-      <button type="submit" class="primary" id="go">Find trials</button>
-      <p class="hint" id="privacy-line">We don't keep what you type unless you choose to save it. <a href="/privacy">Privacy</a></p>
-    </form>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>We read the rules</h3>
+        <p>Each open study's eligibility rules are checked against what you wrote.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>See why it fits</h3>
+        <p>Every trial shows a clear yes, no or not sure for each rule, in plain words.</p>
+      </div>
+    </section>
 
-    <section id="understood" class="panel" hidden>
-      <p><strong>What we understood:</strong> <span id="summary"></span> <span id="reader" class="badge"></span></p>
+    <section id="understood" class="panel understood" hidden>
+      <div class="understood-head">
+        <span class="label">What we understood</span>
+        <span id="reader" class="badge"></span>
+      </div>
+      <div id="summary" class="summary"></div>
       <p id="ai-note" class="hint" hidden></p>
       <details id="edit">
         <summary>Not right? Fix it</summary>
@@ -86,19 +134,34 @@
           </label>
           <label>US state <input id="f-state"></label>
           <label>Country <input id="f-country"></label>
-          <button type="submit" class="secondary">Search again</button>
+          <button type="submit" class="primary">Search again</button>
         </form>
       </details>
     </section>
 
-    <p id="error" role="alert" hidden></p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div id="toolbar" class="toolbar" hidden>
+      <p id="count" class="count"></p>
+      <div class="filters" role="group" aria-label="Show trials">
+        <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="likely" aria-pressed="false">Likely</button>
+        <button type="button" class="filter" data-filter="possible" aria-pressed="false">Possible</button>
+        <button type="button" class="filter" data-filter="unlikely" aria-pressed="false">Probably not</button>
+      </div>
+    </div>
     <section id="results" aria-live="polite"></section>
   </main>
 
   <footer>
-    Trial data from <a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a>,
-    a service of the U.S. National Library of Medicine. Not medical advice. <a href="/privacy">Privacy</a> ·
-    <a href="https://github.com/nrally1/trial_finder" target="_blank" rel="noopener">Source code</a>
+    <div class="footer-inner">
+      <a class="brand small" href="/">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Trial Finder</span>
+      </a>
+      <p>Trial data from <a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a>,
+        a service of the U.S. National Library of Medicine. Not medical advice.</p>
+      <p class="footer-links"><a href="/privacy">Privacy</a> · <a href="https://github.com/nrally1/trial_finder" target="_blank" rel="noopener">Source code</a></p>
+    </div>
   </footer>
   <script src="/app.js"></script>
 </body>

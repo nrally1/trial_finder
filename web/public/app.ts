@@ -125,27 +125,101 @@ async function loadSaved() {
 
 // ---------------------------------------------------------------- results
 
+const SVG_NS = "http://www.w3.org/2000/svg";
+function svg(viewBox: string, cls: string, d: string, fill = "none"): SVGSVGElement {
+  const s = document.createElementNS(SVG_NS, "svg");
+  s.setAttribute("viewBox", viewBox); s.setAttribute("class", cls); s.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(SVG_NS, "path");
+  path.setAttribute("d", d); path.setAttribute("fill", fill);
+  if (fill === "none") { path.setAttribute("stroke", "currentColor"); path.setAttribute("stroke-width", "2"); path.setAttribute("stroke-linecap", "round"); path.setAttribute("stroke-linejoin", "round"); }
+  s.append(path);
+  return s;
+}
+
+function phaseLabel(p: string): string | null {
+  if (!p || p === "NA") return null;
+  const m = /^(EARLY_)?PHASE(\d)$/.exec(p);
+  if (!m) return p.charAt(0) + p.slice(1).toLowerCase();
+  return (m[1] ? "Early phase " : "Phase ") + m[2];
+}
+
+function sitesLabel(t: TrialResult): string {
+  if (t.nearby_sites.length) return "Near you: " + t.nearby_sites.join(" · ");
+  if (!t.site_count) return "No sites listed yet";
+  return t.site_count === 1 ? "1 site listed" : `${t.site_count} sites listed`;
+}
+
 function renderTrial(t: TrialResult): HTMLElement {
   const checks = el("ul", { class: "checks" });
   for (const c of t.checks) {
     checks.append(el("li", { class: c.status },
-      el("span", { class: "icon", "aria-label": c.status }, ICON[c.status]), el("strong", {}, c.name + ": "), c.reason));
+      el("span", { class: "icon", "aria-label": c.status }, ICON[c.status]),
+      el("span", {}, el("strong", {}, c.name), c.reason)));
   }
   const bullets = (items: string[]) => {
     const ul = el("ul");
     for (const s of items.length ? items : ["Not listed"]) ul.append(el("li", {}, s));
     return ul;
   };
-  return el("article", { class: "trial" },
-    el("div", { class: `verdict ${t.verdict}` }, VERDICT[t.verdict]),
-    el("h3", {}, el("a", { href: t.url, target: "_blank", rel: "noopener" }, t.title)),
-    el("p", { class: "meta" }, [t.nct_id, ...t.phases, t.interventions.slice(0, 3).join(", ")].filter(Boolean).join(" · ")),
+  const tags = el("div", { class: "tags" });
+  for (const p of t.phases.map(phaseLabel).filter((x): x is string => !!x)) tags.append(el("span", { class: "tag phase" }, p));
+  for (const i of t.interventions.slice(0, 3)) tags.append(el("span", { class: "tag" }, i));
+  const link = el("a", { href: t.url, target: "_blank", rel: "noopener" }, t.title);
+  link.append(svg("0 0 24 24", "ext", "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"));
+  const sites = el("p", { class: "sites" }, sitesLabel(t));
+  sites.prepend(svg("0 0 24 24", "", "M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"));
+  return el("article", { class: `trial ${t.verdict}`, "data-verdict": t.verdict },
+    el("div", { class: "trial-head" },
+      el("span", { class: `verdict ${t.verdict}` }, VERDICT[t.verdict]),
+      el("span", { class: "nct" }, t.nct_id)),
+    el("h3", {}, link),
+    ...(tags.childElementCount ? [tags] : []),
     checks,
-    el("p", { class: "sites" }, t.nearby_sites.length ? "Nearby: " + t.nearby_sites.join(" · ") : `${t.site_count} site(s) listed`),
-    el("details", {},
-      el("summary", {}, "What the trial asks for, in plain words"),
-      el("h4", {}, "Who can join"), bullets(t.plain_inclusion),
-      el("h4", {}, "Who can't join"), bullets(t.plain_exclusion)));
+    el("div", { class: "trial-foot" },
+      sites,
+      el("details", {},
+        el("summary", {}, "What the trial asks for, in plain words"),
+        el("div", { class: "rules" },
+          el("div", {}, el("h4", {}, "Who can join"), bullets(t.plain_inclusion)),
+          el("div", {}, el("h4", {}, "Who can't join"), bullets(t.plain_exclusion))))));
+}
+
+function renderSummary(summary: string) {
+  const box = $("summary");
+  box.replaceChildren();
+  for (const part of summary.split("; ")) {
+    const isCond = part.startsWith("with ");
+    box.append(el("span", { class: isCond ? "fact cond" : "fact" }, isCond ? part.slice(5) : part));
+  }
+}
+
+let currentFilter = "all";
+function applyFilter() {
+  document.querySelectorAll<HTMLElement>("#results .trial").forEach((card) => {
+    card.hidden = currentFilter !== "all" && card.dataset.verdict !== currentFilter;
+  });
+  document.querySelectorAll<HTMLButtonElement>(".filter").forEach((b) => {
+    const on = b.dataset.filter === currentFilter;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+}
+
+function renderToolbar(results: TrialResult[]) {
+  const n = { likely: 0, possible: 0, unlikely: 0 } as Record<string, number>;
+  for (const t of results) n[t.verdict]++;
+  const count = $("count");
+  count.replaceChildren(el("strong", {}, String(results.length)), results.length === 1 ? " open trial" : " open trials",
+    n.likely ? ` · ${n.likely} likely a fit` : "");
+  document.querySelectorAll<HTMLButtonElement>(".filter").forEach((b) => {
+    const f = b.dataset.filter ?? "all";
+    const label = { all: "All", likely: "Likely", possible: "Possible", unlikely: "Probably not" }[f] ?? f;
+    b.replaceChildren(label, el("span", { class: "n" }, String(f === "all" ? results.length : n[f] ?? 0)));
+    b.disabled = f !== "all" && !n[f];
+  });
+  currentFilter = "all";
+  applyFilter();
+  $("toolbar").hidden = results.length === 0;
 }
 
 function fillEditForm(p: Profile) {
@@ -175,44 +249,62 @@ function editedProfile(): Profile {
 async function search(profile?: Profile) {
   const go = $<HTMLButtonElement>("go");
   showError(null);
-  $("results").replaceChildren();
+  const results = $("results");
+  results.replaceChildren(el("div", { class: "skeleton" }), el("div", { class: "skeleton" }), el("div", { class: "skeleton" }));
+  $("toolbar").hidden = true;
+  $("how").hidden = true;
   go.disabled = true;
-  go.textContent = "Searching...";
+  go.replaceChildren(el("span", { class: "spinner", "aria-hidden": "true" }), "Searching...");
   try {
     const text = ($("description") as HTMLTextAreaElement).value;
     const save = signedIn && ($("save") as HTMLInputElement).checked && !profile;
     const data = await api("/api/match", "POST", profile ? { profile } : { text, save });
     lastProfile = data.profile;
-    $("summary").textContent = data.summary;
-    $("reader").textContent = READER[data.parser] ?? "";
+    renderSummary(data.summary);
+    const reader = $("reader");
+    reader.textContent = READER[data.parser] ?? "";
+    reader.className = data.parser === "ai" ? "badge ai" : "badge";
     const note = $("ai-note");
     note.textContent = data.ai_note ?? (!signedIn && data.parser === "rules" ? "Create a free account to have the AI reader read your description." : "");
     note.hidden = !note.textContent;
     fillEditForm(data.profile);
     $("understood").hidden = false;
 
-    const results = $("results");
-    if (data.message) results.append(el("p", {}, data.message));
-    else if (!data.results.length) results.append(el("p", {}, "No open trials found for that. Try another wording or a nearby state."));
+    results.replaceChildren();
+    const empty = (title: string, body: string) => el("div", { class: "empty" }, el("strong", {}, title), body);
+    if (data.message) results.append(empty("Tell us a little more", data.message));
+    else if (!data.results.length) results.append(empty("No open trials found", "Try another wording, a broader condition or a nearby state."));
     for (const t of data.results as TrialResult[]) results.append(renderTrial(t));
+    renderToolbar(data.message ? [] : data.results);
+    $("understood").scrollIntoView({ behavior: "smooth", block: "start" });
     if (data.source === "snapshot") results.append(el("p", { class: "hint" }, "Showing saved sample data because the live registry couldn't be reached."));
     if (data.saved) ($("save") as HTMLInputElement).checked = false;
   } catch (err) {
+    results.replaceChildren();
     showError(err instanceof Error ? err.message : "Something went wrong.");
   } finally {
     go.disabled = false;
-    go.textContent = "Find trials";
+    go.replaceChildren("Find trials");
   }
 }
 
 // ---------------------------------------------------------------- wiring
 
 $("search").addEventListener("submit", (e) => { e.preventDefault(); search(); });
+$("description").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ($("search") as HTMLFormElement).requestSubmit(); }
+});
+document.querySelectorAll<HTMLButtonElement>(".filter").forEach((b) =>
+  b.addEventListener("click", () => { currentFilter = b.dataset.filter ?? "all"; applyFilter(); }));
 $("edit-form").addEventListener("submit", (e) => { e.preventDefault(); search(editedProfile()); });
 document.querySelectorAll<HTMLButtonElement>(".chip").forEach((chip) =>
   chip.addEventListener("click", () => { ($("description") as HTMLTextAreaElement).value = chip.textContent ?? ""; search(); }));
 
-$("show-signup").addEventListener("click", () => { $("signup").hidden = false; ($("signup-name") as HTMLInputElement).focus(); });
+$("show-signup").addEventListener("click", () => {
+  $("signup").hidden = false;
+  $("signup").scrollIntoView({ behavior: "smooth", block: "center" });
+  ($("signup-name") as HTMLInputElement).focus({ preventScroll: true });
+});
 $("hide-signup").addEventListener("click", () => { $("signup").hidden = true; });
 $("signup-form").addEventListener("submit", async (e) => {
   e.preventDefault();
