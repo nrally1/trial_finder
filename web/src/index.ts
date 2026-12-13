@@ -1,12 +1,13 @@
 /**
  * Trial Finder on Cloudflare: one Worker serves the pages and the JSON API.
- * D1 holds accounts (passkeys only), sessions, opt-in encrypted saved searches and
- * daily usage counters. Workers AI reads descriptions for signed-in users; everyone
+ * D1 holds accounts (passkeys only), sessions, opt-in encrypted saved searches, daily
+ * usage counters and cookie-free daily analytics totals. Workers AI reads descriptions for signed-in users; everyone
  * else, and everyone once the free AI budget is used up, gets the rule-based reader.
  */
 import { parseWithAI, cleanProfile } from "./ai";
 import { b64url, hmac, open, randomBytes, randomToken, seal, sha256b64 } from "./crypto";
 import { LIMITS, add, prune, take, used } from "./limits";
+import { isBot, isOwner, pruneAnalytics, recordClick, recordPageview, safeTrack, stats } from "./analytics";
 import { HEALTH_ITEMS, cleanHealth, isEmptyHealth, withHealth, type HealthProfile } from "./health";
 import { rank, toJson } from "./match";
 import { parseRules } from "./parse";
@@ -15,8 +16,11 @@ import { searchLive, searchSnapshot, trialFromApi, type Trial } from "./trials";
 import { ALGS, verifyAssertion, verifyRegistration } from "./webauthn";
 import INDEX_HTML from "../public/index.html";
 import PRIVACY_HTML from "../public/privacy.html";
+import ADMIN_HTML from "../public/admin.html";
 import STYLES from "../public/styles.css";
 import APP_JS from "../dist/app.js.txt";
+import TRACK_JS from "../dist/track.js.txt";
+import ADMIN_JS from "../dist/admin.js.txt";
 
 export interface Env {
   DB: D1Database;
@@ -147,6 +151,7 @@ async function handleMatch(req: Request, env: Env, user: User | null) {
       await add(env.DB, "ai:neurons", r.neurons);
       profile = r.profile;
       parser = r.parser;
+      if (r.parser === "ai") await safeTrack(env.DB, "ai_read");
       if (r.parser === "rules") aiNote = "The AI reader didn't answer, so the basic reader was used.";
     } else {
       profile = parseRules(text);
@@ -167,6 +172,7 @@ async function handleMatch(req: Request, env: Env, user: User | null) {
 
   const { trials, source } = await findTrials(env, profile);
   const results = rank(matchProfile, trials, health).map(toJson);
+  await safeTrack(env.DB, "search", user ? "signed_in" : "signed_out");
 
   let saved: string | null = null;
   if (b.save === true && user && text) {
@@ -177,6 +183,7 @@ async function handleMatch(req: Request, env: Env, user: User | null) {
       saved = randomToken(12);
       await env.DB.prepare("INSERT INTO saved_searches (id, user_id, iv, data, created_at) VALUES (?, ?, ?, ?, ?)")
         .bind(saved, user.id, sealed.iv, sealed.data, Date.now()).run();
+      await safeTrack(env.DB, "save_search");
     }
   }
   return json({ profile, summary: summarize(profile), parser, ai_note: aiNote, source, results, saved, used_health: !!health });
@@ -208,6 +215,7 @@ async function putHealth(req: Request, env: Env, user: User) {
     "INSERT INTO health_profiles (user_id, iv, data, updated_at) VALUES (?, ?, ?, ?) " +
     "ON CONFLICT(user_id) DO UPDATE SET iv = excluded.iv, data = excluded.data, updated_at = excluded.updated_at",
   ).bind(user.id, sealed.iv, sealed.data, now).run();
+  await safeTrack(env.DB, "health_save");
   return json({ health, updated_at: now });
 }
 
@@ -265,6 +273,7 @@ async function registerVerify(req: Request, env: Env) {
     env.DB.prepare("INSERT INTO credentials (id, user_id, public_key, counter, created_at) VALUES (?, ?, ?, ?, ?)")
       .bind(cred.credentialId, ch.user_id, cred.publicKey, cred.counter, now),
   ]);
+  await safeTrack(env.DB, "signup");
   return json({ user: { name: ch.name } }, 200, { "Set-Cookie": await startSession(env, ch.user_id!) });
 }
 
@@ -289,6 +298,7 @@ async function loginVerify(req: Request, env: Env) {
   } catch { throw new HttpError(400, "We couldn't verify that passkey."); }
   await env.DB.prepare("UPDATE credentials SET counter = ? WHERE id = ?").bind(counter, credId).run();
   const user = await env.DB.prepare("SELECT name FROM users WHERE id = ?").bind(stored.user_id).first<{ name: string }>();
+  await safeTrack(env.DB, "signin");
   return json({ user }, 200, { "Set-Cookie": await startSession(env, stored.user_id) });
 }
 
@@ -314,7 +324,32 @@ async function deleteAccount(env: Env, user: User) {
     env.DB.prepare("DELETE FROM usage WHERE key IN (?, ?)").bind(`search:user:${user.id}`, `ai:user:${user.id}`),
     env.DB.prepare("DELETE FROM users WHERE id = ?").bind(user.id),
   ]);
+  await safeTrack(env.DB, "account_delete");
   return json({ deleted: true }, 200, { "Set-Cookie": clearCookie });
+}
+
+// ---------------------------------------------------------------- analytics
+
+/** Page views and clicks from the browser. Only daily totals are kept; see analytics.ts. */
+async function handleEvent(req: Request, env: Env) {
+  const noContent = new Response(null, { status: 204, headers: { "Cache-Control": "no-store", ...SECURITY_HEADERS } });
+  const ua = req.headers.get("User-Agent") ?? "";
+  if (req.headers.get("Sec-GPC") === "1" || req.headers.get("DNT") === "1" || isBot(ua)) return noContent;
+  const b = await body<{ type?: unknown; path?: unknown; ref?: unknown; name?: unknown; label?: unknown }>(req);
+  if (!(await take(env.DB, `event:ip:${await visitorKey(req, env)}`, LIMITS.eventsPerVisitor))) return noContent;
+  if (b.type === "pageview") {
+    const ip = req.headers.get("CF-Connecting-IP") ?? "unknown";
+    const day = new Date().toISOString().slice(0, 10);
+    await recordPageview(env.DB, {
+      path: typeof b.path === "string" ? b.path : "/", ref: typeof b.ref === "string" ? b.ref : "", ua,
+      country: String((req as { cf?: { country?: unknown } }).cf?.country ?? ""),
+      selfHost: new URL(req.url).hostname,
+      visitorHash: (await hmac(env.DATA_KEY, `visit:${day}:${ip}:${ua}`)).slice(0, 22),
+    });
+  } else if (b.type === "click") {
+    await recordClick(env.DB, b.name, b.label);
+  }
+  return noContent;
 }
 
 // ---------------------------------------------------------------- router
@@ -328,6 +363,9 @@ async function route(req: Request, env: Env): Promise<Response> {
     if (path === "/") return page(INDEX_HTML, "text/html; charset=utf-8");
     if (path === "/privacy") return page(PRIVACY_HTML, "text/html; charset=utf-8");
     if (path === "/app.js") return page(APP_JS, "text/javascript; charset=utf-8");
+    if (path === "/track.js") return page(TRACK_JS, "text/javascript; charset=utf-8");
+    if (path === "/admin") return page(ADMIN_HTML, "text/html; charset=utf-8", "no-store");
+    if (path === "/admin.js") return page(ADMIN_JS, "text/javascript; charset=utf-8");
     if (path === "/styles.css") return page(STYLES, "text/css; charset=utf-8");
   }
   if (!path.startsWith("/api/")) return new Response("Not found", { status: 404, headers: SECURITY_HEADERS });
@@ -345,6 +383,11 @@ async function route(req: Request, env: Env): Promise<Response> {
 
   switch (`${method} ${path}`) {
     case "GET /api/health": return json({ ok: true });
+    case "POST /api/event": return handleEvent(req, env);
+    case "GET /api/admin/stats": {
+      if (!(await isOwner(env.DB, needUser().id))) throw new HttpError(403, "This page is only for the site owner.");
+      return json(await stats(env.DB, Number(url.searchParams.get("days") ?? 30)));
+    }
     case "POST /api/match": return handleMatch(req, env, user);
     case "POST /api/auth/register/options": return registerOptions(req, env);
     case "POST /api/auth/register/verify": return registerVerify(req, env);
@@ -393,5 +436,6 @@ export default {
   },
   async scheduled(_controller: ScheduledController, env: Env): Promise<void> {
     await prune(env.DB);
+    await pruneAnalytics(env.DB);
   },
 } satisfies ExportedHandler<Env>;

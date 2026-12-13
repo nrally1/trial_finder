@@ -24,14 +24,14 @@
       </a>
       <nav id="account" aria-label="Account">
         <span id="signed-out">
-          <button type="button" class="ghost" id="signin">Sign in</button>
-          <button type="button" class="primary small" id="show-signup">Create free account</button>
+          <button type="button" class="ghost" id="signin" data-track="signin_click">Sign in</button>
+          <button type="button" class="primary small" id="show-signup" data-track="signup_click">Create free account</button>
         </span>
         <span id="signed-in" hidden>
           <span id="who" class="who"></span>
-          <button type="button" class="ghost" id="show-health">My health details</button>
-          <button type="button" class="ghost" id="show-saved">Saved searches</button>
-          <button type="button" class="ghost" id="signout">Sign out</button>
+          <button type="button" class="ghost" id="show-health" data-track="health_open">My health details</button>
+          <button type="button" class="ghost" id="show-saved" data-track="saved_open">Saved searches</button>
+          <button type="button" class="ghost" id="signout" data-track="signout">Sign out</button>
         </span>
       </nav>
     </div>
@@ -62,13 +62,13 @@
 
       <div class="examples">
         <span class="examples-label">Try an example:</span>
-        <button type="button" class="chip">My dad is 78 and has Alzheimer's. We live in New Jersey.</button>
-        <button type="button" class="chip">34F with breast cancer, currently pregnant, living in France</button>
-        <button type="button" class="chip">My daughter is 9 and has asthma. We're in Toronto.</button>
+        <button type="button" class="chip" data-track="example" data-track-label="1">My dad is 78 and has Alzheimer's. We live in New Jersey.</button>
+        <button type="button" class="chip" data-track="example" data-track-label="2">34F with breast cancer, currently pregnant, living in France</button>
+        <button type="button" class="chip" data-track="example" data-track-label="3">My daughter is 9 and has asthma. We're in Toronto.</button>
       </div>
       <p class="hint center" id="privacy-line">
         <svg class="mini-icon" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5 3.5 4v5c0 4.1 2.8 7.9 6.5 9 3.7-1.1 6.5-4.9 6.5-9V4L10 1.5Z"/></svg>
-        We don't keep what you type unless you choose to save it. <a href="/privacy">Privacy</a>
+        We don't keep what you type unless you choose to save it. <a href="/privacy" data-track="privacy">Privacy</a>
       </p>
     </div>
   </section>
@@ -159,7 +159,7 @@
       <div id="summary" class="summary"></div>
       <p id="ai-note" class="hint" hidden></p>
       <details id="edit">
-        <summary>Not right? Fix it</summary>
+        <summary data-track="fix_profile">Not right? Fix it</summary>
         <form id="edit-form" class="grid">
           <label>Condition <input id="f-condition" placeholder="e.g. asthma"></label>
           <label>Age <input id="f-age" type="number" min="0" max="120"></label>
@@ -180,11 +180,11 @@
     <div id="toolbar" class="toolbar" hidden>
       <p id="count" class="count"></p>
       <div class="filters" role="group" aria-label="Show trials">
-        <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="filter" data-filter="likely" aria-pressed="false">Likely</button>
-        <button type="button" class="filter" data-filter="possible" aria-pressed="false">Possible</button>
-        <button type="button" class="filter" data-filter="unlikely" aria-pressed="false">Probably not</button>
-        <button type="button" class="filter" data-filter="flagged" aria-pressed="false" hidden>May rule you out</button>
+        <button type="button" class="filter active" data-filter="all" data-track="filter" data-track-label="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="likely" data-track="filter" data-track-label="likely" aria-pressed="false">Likely</button>
+        <button type="button" class="filter" data-filter="possible" data-track="filter" data-track-label="possible" aria-pressed="false">Possible</button>
+        <button type="button" class="filter" data-filter="unlikely" data-track="filter" data-track-label="unlikely" aria-pressed="false">Probably not</button>
+        <button type="button" class="filter" data-filter="flagged" data-track="filter" data-track-label="flagged" aria-pressed="false" hidden>May rule you out</button>
       </div>
     </div>
     <section id="results" aria-live="polite"></section>
@@ -198,9 +198,10 @@
       </a>
       <p>Trial data from <a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a>,
         a service of the U.S. National Library of Medicine. Not medical advice.</p>
-      <p class="footer-links"><a href="/privacy">Privacy</a> · <a href="https://github.com/nrally1/trial_finder" target="_blank" rel="noopener">Source code</a></p>
+      <p class="footer-links"><a href="/privacy" data-track="privacy">Privacy</a> · <a href="https://github.com/nrally1/trial_finder" target="_blank" rel="noopener" data-track="source_code">Source code</a></p>
     </div>
   </footer>
   <script src="/app.js"></script>
+  <script src="/track.js"></script>
 </body>
 </html>

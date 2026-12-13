@@ -1,3 +1,4 @@
+import { cleanLabel, deviceOf, isBot, refHost } from "../src/analytics";
 import { describe, expect, it } from "vitest";
 import { cleanProfile } from "../src/ai";
 import { open, seal, fromB64url, b64url } from "../src/crypto";
@@ -97,5 +98,22 @@ describe("health details", () => {
     const p = withHealth({ conditions: ["asthma"], age: 40, sex: null, pregnant: null, healthy_volunteer: false, city: null, state: null, country: null, other_terms: [] },
       { ...emptyHealth(), birth_year: 1970, sex: "female", flags: ["pregnant"] }, new Date("2026-06-01"));
     expect([p.age, p.sex, p.pregnant]).toEqual([40, "female", true]);
+  });
+});
+
+describe("analytics helpers", () => {
+  it("keeps only the referring site's host, and drops our own", () => {
+    expect(refHost("https://www.linkedin.com/in/someone?x=1", "trial-finder.example.dev")).toBe("linkedin.com");
+    expect(refHost("news.ycombinator.com", "trial-finder.example.dev")).toBe("news.ycombinator.com");
+    expect(refHost("https://trial-finder.example.dev/privacy", "trial-finder.example.dev")).toBe("");
+    expect(refHost("", "x")).toBe("");
+  });
+  it("tells phones, tablets and computers apart, and spots bots", () => {
+    expect(deviceOf("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Mobile/15E148")).toBe("mobile");
+    expect(deviceOf("Mozilla/5.0 (iPad; CPU OS 18_0)")).toBe("tablet");
+    expect(deviceOf("Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131")).toBe("desktop");
+    expect(isBot("Mozilla/5.0 (compatible; bingbot/2.0)")).toBe(true);
+    expect(isBot("")).toBe(true);
+    expect(cleanLabel("Likely <script>")).toBe("likelyscript");
   });
 });

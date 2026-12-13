@@ -46,10 +46,20 @@
     <p>To keep the service free and fair, we count searches per account, or per visitor for people who aren't signed in.
       Visitors are counted by a one-way keyed hash of the IP address, never the address itself. Counters are deleted after three days.</p>
 
+    <h2>Visit counts</h2>
+    <ul>
+      <li>We count visits and clicks on our own site so we know what's useful. Only daily totals are kept, like “40 visitors and 12 searches on Tuesday”.</li>
+      <li>We use no cookies for this and no outside analytics company. We never store your IP address, what you typed or which account you used.</li>
+      <li>To count each visitor once a day, we use a keyed hash of the IP address and browser that changes every day and is deleted after two days, so nobody can be followed from one day to the next.</li>
+      <li>We also count which site sent you here, whether you're on a phone or a computer, and your country. Each is just a tally.</li>
+      <li>If your browser sends Do Not Track or Global Privacy Control, you aren't counted at all.</li>
+    </ul>
+
     <h2>Hosting</h2>
-    <p>The site runs on Cloudflare Workers with a Cloudflare D1 database. There are no ads, no trackers and no analytics scripts.</p>
+    <p>The site runs on Cloudflare Workers with a Cloudflare D1 database. There are no ads and no third-party trackers.</p>
 
     <p><a href="/">Back to search</a></p>
   </main>
+  <script src="/track.js"></script>
 </body>
 </html>

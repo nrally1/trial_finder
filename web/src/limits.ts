@@ -8,6 +8,7 @@ export const LIMITS = {
   aiNeuronsPerDay: 8000,  // Workers AI free allowance is 10,000 neurons a day; stay under it
   signupsPerVisitor: 5,
   savedPerUser: 50,
+  eventsPerVisitor: 400,  // analytics page views and clicks, per IP a day
 };
 
 export const today = () => new Date().toISOString().slice(0, 10);

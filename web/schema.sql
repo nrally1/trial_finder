@@ -54,3 +54,27 @@ CREATE TABLE IF NOT EXISTS usage (
   n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (key, day)
 );
+
+-- Cookie-free analytics: daily totals only. No IP, cookie, search text or account id.
+CREATE TABLE IF NOT EXISTS analytics (
+  day TEXT NOT NULL,              -- UTC date
+  event TEXT NOT NULL,            -- 'visitor', 'pageview', 'click', 'search', 'signup', ...
+  label TEXT NOT NULL DEFAULT '', -- e.g. the page, button, referring site or country
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, event, label)
+);
+
+-- Counts each visitor once a day. The hash is keyed, changes every day and is deleted
+-- after two days, so nobody can be followed across days.
+CREATE TABLE IF NOT EXISTS analytics_visitors (
+  day TEXT NOT NULL,
+  hash TEXT NOT NULL,
+  PRIMARY KEY (day, hash)
+);
+
+-- Site settings, such as which account owns the analytics dashboard:
+--   INSERT OR REPLACE INTO settings (key, value) VALUES ('owner_user_id', '<users.id>');
+CREATE TABLE IF NOT EXISTS settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);

@@ -21,8 +21,14 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-function call(path: string, init: { method?: string; body?: unknown; cookie?: string; origin?: string | null; ip?: string } = {}) {
-  const headers: Record<string, string> = { "CF-Connecting-IP": init.ip ?? "203.0.113.9" };
+function call(path: string, init: {
+  method?: string; body?: unknown; cookie?: string; origin?: string | null; ip?: string; ua?: string; headers?: Record<string, string>;
+} = {}) {
+  const headers: Record<string, string> = {
+    "CF-Connecting-IP": init.ip ?? "203.0.113.9",
+    "User-Agent": init.ua ?? "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 Safari/605.1.15",
+    ...init.headers,
+  };
   if (init.body !== undefined) headers["Content-Type"] = "application/json";
   if (init.origin !== null) headers.Origin = init.origin ?? ORIGIN;
   if (init.cookie) headers.Cookie = init.cookie;
@@ -238,5 +244,58 @@ describe("accounts", () => {
   it("needs a session for account pages", async () => {
     expect((await call("/api/saved")).status).toBe(401);
     expect((await call("/api/me", { method: "DELETE" })).status).toBe(401);
+  });
+});
+
+describe("analytics", () => {
+  const rows = () => env.DB.raw.prepare("SELECT event, label, n FROM analytics ORDER BY event, label").all()
+    .map((r: any) => `${r.event}|${r.label}|${r.n}`);
+
+  it("counts visitors once a day without keeping IP addresses, and ignores bots and opt-outs", async () => {
+    const view = { type: "pageview", path: "/", ref: "https://www.linkedin.com/feed/" };
+    for (let i = 0; i < 3; i++) expect((await call("/api/event", { body: view })).status).toBe(204);
+    await call("/api/event", { body: { ...view, ref: "" }, ip: "198.51.100.7", ua: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Mobile/15E148" });
+    await call("/api/event", { body: view, ua: "Googlebot/2.1 (+http://www.google.com/bot.html)" });
+    await call("/api/event", { body: view, ip: "198.51.100.8", headers: { "Sec-GPC": "1" } });
+    await call("/api/event", { body: view, ip: "198.51.100.9", headers: { DNT: "1" } });
+    expect(rows()).toEqual([
+      "country|unknown|2", "device|desktop|1", "device|mobile|1",
+      "pageview|/|4", "referrer|direct|1", "referrer|linkedin.com|1", "visitor||2",
+    ]);
+    const stored = JSON.stringify(env.DB.raw.prepare("SELECT * FROM analytics_visitors").all()) + JSON.stringify(rows());
+    expect(stored).not.toContain("203.0.113.9");
+    expect(stored).not.toContain("198.51.100.7");
+  });
+
+  it("counts only known clicks, and needs the request to come from the site", async () => {
+    await call("/api/event", { body: { type: "click", name: "filter", label: "Likely" } });
+    await call("/api/event", { body: { type: "click", name: "outbound", label: "clinicaltrials.gov" } });
+    await call("/api/event", { body: { type: "click", name: "made_up" } });
+    expect((await call("/api/event", { body: { type: "click", name: "filter" }, origin: "https://evil.example" })).status).toBe(403);
+    expect(rows()).toEqual(["click|filter|1", "click|outbound|1", "click:filter|likely|1", "click:outbound|clinicaltrials.gov|1"]);
+  });
+
+  it("counts searches and sign-ups on the server and shows them only to the owner", async () => {
+    await call("/api/match", { body: { text: "asthma, 30, Texas" } });
+    await call("/api/event", { body: { type: "pageview", path: "/" } });
+    const owner = await signUp("Owner");
+    const other = await signUp("Someone");
+
+    expect((await call("/api/admin/stats")).status).toBe(401);
+    expect((await call("/api/admin/stats", { cookie: owner.cookie })).status).toBe(403);
+
+    const id = env.DB.raw.prepare("SELECT id FROM users WHERE name = 'Owner'").get().id;
+    env.DB.raw.prepare("INSERT INTO settings (key, value) VALUES ('owner_user_id', ?)").run(id);
+    expect((await call("/api/admin/stats", { cookie: other.cookie })).status).toBe(403);
+
+    const res = await call("/api/admin/stats?days=7", { cookie: owner.cookie });
+    expect(res.status).toBe(200);
+    const s = await res.json() as any;
+    expect(s.days).toBe(7);
+    expect(s.daily).toHaveLength(7);
+    expect(s.totals).toMatchObject({ visitors: 1, pageviews: 1, searches: 1, signups: 2 });
+    expect(s.accounts).toBe(2);
+    expect(s.daily.at(-1)).toMatchObject({ visitors: 1, pageviews: 1, searches: 1, signups: 2 });
+    expect((await call("/admin")).status).toBe(200);
   });
 });

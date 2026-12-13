@@ -94,6 +94,22 @@ flowchart LR
 - Strict Content Security Policy, same-origin checks on every write, no third-party scripts.
 - The plain-language privacy policy is at `/privacy`.
 
+### Analytics
+
+The site counts its own traffic without cookies or third-party scripts. A small script (`track.js`)
+reports page views and named clicks; the Worker adds searches, sign-ups, sign-ins and saves. Only
+daily totals are stored in D1. Unique visitors are counted with a keyed hash of IP and browser that
+changes every day and is deleted after two days, so no one can be followed across days. Visitors
+who send Do Not Track or Global Privacy Control are not counted, and bots are skipped.
+
+The owner dashboard is at `/admin`: visitors, page views, searches and sign-ups by day, plus top
+clicks, referrers, countries and devices. Only the account named as owner can open it:
+
+```bash
+npx wrangler d1 execute trial-finder --remote --command \
+  "INSERT OR REPLACE INTO settings (key, value) SELECT 'owner_user_id', id FROM users WHERE name = '<your account name>'"
+```
+
 ## Evaluation
 
 `eval/cases.json` holds 26 hand-written descriptions, each with the expected profile and a label
@@ -118,7 +134,7 @@ rules it checks; free-text criteria (lab values, prior treatments) are outside w
 ```bash
 cd web
 npm install
-npm test            # 24 tests: worker, passkeys, encryption, limits, eval
+npm test            # 37 tests: worker, passkeys, encryption, limits, eval
 npm run typecheck
 npm run build       # bundles the worker into dist/
 ```

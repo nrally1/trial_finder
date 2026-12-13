@@ -12,7 +12,7 @@ class Stmt {
   private norm() { return this.params.map((p) => (p === undefined ? null : p)) as any[]; }
   async first<T>(): Promise<T | null> { return ((this.db.prepare(this.sql).get(...this.norm()) as T) ?? null); }
   async all<T>() { return { results: this.db.prepare(this.sql).all(...this.norm()) as T[], success: true }; }
-  async run() { this.db.prepare(this.sql).run(...this.norm()); return { success: true, meta: {} }; }
+  async run() { const r = this.db.prepare(this.sql).run(...this.norm()); return { success: true, meta: { changes: Number(r.changes) } }; }
   runSync() { this.db.prepare(this.sql).run(...this.norm()); }
 }
 

@@ -227,7 +227,7 @@ function renderTrial(t: TrialResult): HTMLElement {
     el("div", { class: "trial-foot" },
       sites,
       el("details", {},
-        el("summary", {}, "What the trial asks for, in plain words"),
+        el("summary", { "data-track": "trial_details" }, "What the trial asks for, in plain words"),
         el("div", { class: "rules" },
           el("div", {}, el("h4", {}, "Who can join"), bullets(t.plain_inclusion)),
           el("div", {}, el("h4", {}, "Who can't join"), bullets(t.plain_exclusion))))));
