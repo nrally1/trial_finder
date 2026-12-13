@@ -1,0 +1,1686 @@
+{
+  "snapshot_date": "2026-12-13",
+  "source": "ClinicalTrials.gov API v2 (via public registry)",
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07546929",
+          "briefTitle": "HP-211 Safety and Proof of Concept Dose Ranging Study in Patients With Type 2 Diabetes"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "Blood sugar levels are controlled by insulin, a hormone made by cells in the pancreas. After a meal, carbohydrates are broken down into glucose which is absorbed from the intestine into the blood leading to a rise in glucose (blood sugar) which triggers the secretion of insulin. Insulin binds to cells in several tissues including liver, muscle, and fat, triggering cells to take up glucose and bring the blood glucose level back to normal.\n\nA high blood sugar level is known as diabetes. The most common form of diabetes, type 2 diabetes, is caused by insulin resistance; that is, a reduced ability"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Type 2 Diabetes"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "HP-211",
+              "type": "DRUG"
+            },
+            {
+              "name": "Placebo",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Key Inclusion Criteria:\n\n* Have type 2 diabetes for greater than 3 months and no longer than 5 years by history prior to entering the trial, based upon ADA disease diagnostic criteria.\n* Have an HbA1c \\> 6.5% and ≤ 10% as determined by the central lab at Visit 1 (Screening).\n* Have been on a stable maximum dose of metformin for at least 3 months prior to entering the study or have been on stable therapy of diet and exercise only for at least 3 months. Stable treatment is defined as no change in treatment or dose in the last 3 months.\n\nKey Exclusion Criteria:\n\n* Have known type 1 diabetes.\n* Diabetic complications\n* Have taken any oral (other than metformin) or injectable treatment (insulin or GLP-1 RA classes or other) for type 2 diabetes currently or for greater than a 4 week duration previously. Previous treatment must have been stopped at least 3 months prior to screening\n* Systolic blood pressure greater than 150 mmHg or a diastolic blood pressure greater than 100 mmHg at Visit 1 on average after three supine measurements, or a known history of renal artery stenosis.\n* At baseline, the QT interval corrected by Fridericia (QTcF) ECG findings (\\>450 msec for males and \\>470 msec for females), left bundle branch block, or cardiac arrhythmia requiring medical or surgical treatment within 6 months prior to Visit 1 on the ECG.",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Alliance Clinical Canoga Park (Hope Clinical Research)",
+              "city": "Canoga Park",
+              "state": "California",
+              "country": "United States"
+            },
+            {
+              "facility": "Universal Axon Clinical Research",
+              "city": "Doral",
+              "state": "Florida",
+              "country": "United States"
+            },
+            {
+              "facility": "Velocity Clinical Research New Smyrna Beach",
+              "city": "Edgewater",
+              "state": "Florida",
+              "country": "United States"
+            },
+            {
+              "facility": "Southwest General Healthcare Center",
+              "city": "Fort Myers",
+              "state": "Florida",
+              "country": "United States"
+            },
+            {
+              "facility": "Avantis Clinical Research",
+              "city": "Miami",
+              "state": "Florida",
+              "country": "United States"
+            },
+            {
+              "facility": "IMIC Research",
+              "city": "Miami",
+              "state": "Florida",
+              "country": "United States"
+            },
+            {
+              "facility": "South Broward Research",
+              "city": "Miramar",
+              "state": "Florida",
+              "country": "United States"
+            },
+            {
+              "facility": "David Kavtaradze MD InC",
+              "city": "Cordele",
+              "state": "Georgia",
+              "country": "United States"
+            },
+            {
+              "facility": "AMR Clinical - El Dorado",
+              "city": "El Dorado",
+              "state": "Kansas",
+              "country": "United States"
+            },
+            {
+              "facility": "Tandem Clinical Research (Interspond)",
+              "city": "Marrero",
+              "state": "Louisiana",
+              "country": "United States"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07409714",
+          "briefTitle": "SMART 2D: Study of Montelukast's Effects on Renal and Cardiovascular Health in Adolescents and Young Adults With Type 2 Diabetes"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "Adolescents and young adults (AYA) with type 2 diabetes (T2D) have a more severe phenotype than what is seen in youth-onset type 1 diabetes or adult-onset T2D including earlier kidney and cardiovascular disease complications; and prioritizing new treatments, either for standalone use or in combination with other therapies is critical. T2D triggers the release of proinflammatory mediators called cysteinyl leukotrienes leading to damage to the kidneys and blood vessels. This clinical trial will evaluate the effects of montelukast, a cysteinyl leukotriene inhibitor, on kidney and vascular functio"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Type 2 Diabetes"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "EARLY_PHASE1"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Montelukast",
+              "type": "DRUG"
+            },
+            {
+              "name": "Montelukast Placebo",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Age 14-24 years\n* Tanner stage \\>2\n* Diabetes onset \\<18 years of age and \\<10 years duration prior to study start\n* HgbA1c \\<10%\n* Blood pressure \\<130/80 mm Hg prior to randomization\n* Stable anti-hypertensive regimen for at least one month prior to randomization\n* BMI \\< 40 kg/m2\n* If on SGLT2 inhibitor, ACEi/ARB or GLP-1RA, stable dose for 4 weeks\n* Patient or guardian able to provide consent\n\nExclusion Criteria:\n\n* T1D\n* Episode of diabetic ketoacidosis or hyperosmolar hyperglycemia within 60 days\n* Uncontrolled hypertension\n* eGFR \\<30 ml/min/1.73m2\n* Macroalbuminuria with urine albumin to creatinine ratio \\>300 mg/g\n* Current participation in another research study\n* Pregnancy or planning to become pregnant or currently breastfeeding\n* Allergy to aspirin\n* Severe hepatic impairment (Child-Pugh Class C)\n* History of major psychiatric disorder\n* Use of inhaled or systemic corticosteroids or long-acting beta agonists\n* Iodine or shellfish allergy",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "14 Years",
+          "maximumAge": "24 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "University of Colorado",
+              "city": "Aurora",
+              "state": "Colorado",
+              "country": "United States"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06461377",
+          "briefTitle": "The Ameliorative Effects of GLP-1RA on Diabetic Cardiac Autonomatic Neuropathy"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "Diabetic cardiac autonomic neuropathy (DCAN) is a common chronic complication that reduces survival in patients with diabetes. Epidemiological surveys have shown that the prevalence of DCAN is 25-75% in people with type 2 diabetes. The onset of DCAN is insidious and easy to be ignored in the early stage. With the progression of the disease, the following clinical symptoms gradually appear, including reduced heart rate variability, exercise intolerance, resting tachycardia, orthostatic hypotension, painless myocardial infarction and even sudden death, which seriously endanger the life and healt"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Type 2 Diabetes",
+            "Diabetes With Diabetic Autonomic Neuropathy (Diagnosis)"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE4"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Glucagon-like peptide-1 receptor agonist：Semaglutide",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n1. Patients aged 18-70 years\n2. Patients with T2DM who meet the diagnostic guidelines\n3. The patient signed the relevant informed consent form\n4. Being overweight or obese\n\nExclusion Criteria:\n\n1. \\<18 years old\n2. Pregnant or lactating women\n3. Acute and chronic pancreatitis\n4. Recent acute complications of diabetes\n5. Arrhythmia or taking drugs that affect heart rate\n6. Thyroid disease\n7. Severe organ dysfunction\n8. Denial of informed consen",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "maximumAge": "70 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "the First Affiliated Hospital of Nanjing Medical University",
+              "city": "Nanjing",
+              "state": "Jiangsu",
+              "country": "China"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07149610",
+          "briefTitle": "Connected Care for Type 2 Diabetes Self-Management"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "The primary objective of this Randomized Clinical Trial is to improve the self-management (SM) competencies of patients affected by Type 2 Diabetes Mellitus (T2DM) living in the Marche region (Italy) through the support of a mobile health (m-health) solution personalised by the diabetologist and integrated with the Electronic Patient Record (EPR), assessed through the change in glycated haemoglobin (HbA1c) levels (%) from baseline to the end of the intervention (primary outcome).\n\nResearchers will compare the use of the m-health solution (treated group) to usual T2DM care (control group) in de"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Diabetes Type 2"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "NA"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "M-health solution classified as Class I Medical Devices, equipped with a CE certificate. The m-health solution will be integrated with the EPR currently used by the CADs of the Marche region",
+              "type": "DEVICE"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* patients with T2DM (as confirmed by the physician's diagnosis);\n* belonging to one of the 13 Diabetes Centres (CADs) of the Marche region in Italy (Pesaro, Urbino, Fano, Senigallia, Jesi, Fabriano, IRCCS-INRCA, Azienda Ospedaliera Universitaria delle Marche, Civitanova Marche, Macerata, Fermo, San Benedetto del Tronto e Ascoli Piceno);\n* age \\> = 18;\n* resident in the Marche region;\n* HbA1c \\> 7 on most recent laboratory report within the last 3 months;\n* no changes in diabetes medication in the previous 6 months;\n* no prescription for any hypoglycaemic agent within the previous 4 weeks or taking a consistent dose of one or more oral hypoglycaemic agents for more than 12 weeks;\n* owning smartphone/mobile phone with an internet connection;\n* capable to consent;\n* fulfilling and signing the informed consent;\n* with self-reported competencies of communicating verbally in local language (corresponding to a level of Italian language knowledge =\\>A2 of the CEFR levels).\n\nExclusion Criteria:\n\n* acute medical problems: myocardial infarction or stroke within 6 months, difficulty in exercise and physical activity due to spinal disease (intervertebral disc prolapse, spinal stenosis, etc.), joint disease, or major surgery at the time of screening, painful arthritis, spinal stenosis, amputation, painful foot lesions or neuropathy limiting balance and mobility, advanced Parkinson's disease and/or neuromuscular disorders, advanced dementia, metastatic cancer, in long-term immunosuppressant therapy, significant visual or hearing impairment, uncontrolled hypertension or other serious conditions that restrict their participation in the study, severe/major depression and other relevant psychiatric disorders;\n* estimated glomerular filtration rate \\< 30 mL/min/1.73 m2;\n* plan to receive surgery that could limit physical activity during the study period;\n* pregnant or breastfeeding;\n* participation in another studies;\n* lack of written informed consent.",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Diabetic Center of Azienda Ospedaliero Universitaria delle Marche",
+              "city": "Ancona",
+              "state": "Ancona",
+              "country": "Italy"
+            },
+            {
+              "facility": "Diabetic Center of National Institute for the Care and Treatment of the Elderly (Istituto Nazionale di Ricovero e Cura per Anziani-INRCA)",
+              "city": "Ancona",
+              "state": "Ancona",
+              "country": "Italy"
+            },
+            {
+              "facility": "Diabetic Center of Territorial Healthcare Authority of Ancona province",
+              "city": "Fabriano",
+              "state": "Ancona",
+              "country": "Italy"
+            },
+            {
+              "facility": "Diabetic Center of Territorial Healthcare Authority of Ancona province",
+              "city": "Iesi",
+              "state": "Ancona",
+              "country": "Italy"
+            },
+            {
+              "facility": "Diabetic Center of Territorial Healthcare Authority of Ascoli Piceno province",
+              "city": "Ascoli Piceno",
+              "state": "Ascoli Piceno",
+              "country": "Italy"
+            },
+            {
+              "facility": "Diabetic Center of Territorial Healthcare Authority of Ascoli Piceno province",
+              "city": "San Benedetto del Tronto",
+              "state": "Ascoli Piceno",
+              "country": "Italy"
+            },
+            {
+              "facility": "Diabetic Center of Territorial Healthcare Authority of Fermo province",
+              "city": "Fermo",
+              "state": "Fermo",
+              "country": "Italy"
+            },
+            {
+              "facility": "Diabetic Center of Territorial Healthcare Authority of Macerata province",
+              "city": "Civitanova Marche",
+              "state": "Macerata",
+              "country": "Italy"
+            },
+            {
+              "facility": "Diabetic Center of Territorial Healthcare Authority of Macerata province",
+              "city": "Province of Macerata",
+              "state": "Macerata",
+              "country": "Italy"
+            },
+            {
+              "facility": "Diabetic Center of Territorial Healthcare Authority of Pesaro Urbino province",
+              "city": "Fano",
+              "state": "Pesaro-Urbino",
+              "country": "Italy"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07958743",
+          "briefTitle": "FWD1802 vs Physician's Choice Endocrine Therapy in ER+/HER2- Locally Advanced or Metastatic Breast Cancer With ESR1 Mutation"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "This is a randomized, open-label, multicenter Phase III study evaluating the efficacy and safety of FWD1802 compared with physician's choice of endocrine therapy (PCET) in participants with ESR1-mutated, ER-positive and HER2-negative locally advanced or metastatic breast cancer. Approximately 214 participants will be randomized 1:1 to receive FWD1802 150mg orally once daily or PCET (fulvestrant, letrozole, or exemestane). Randomization will be stratified by presence of liver metastasis and prior CDK4/6 inhibitor use. The primary endpoint is progression-free survival (PFS) assessed by Blinded I"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Breast Cancer",
+            "ER-Positive Breast Cancer",
+            "Locally Advanced Breast Cancer",
+            "ESR1 Mutation",
+            "Metastatic Breast Cancer",
+            "HER2-Negative Breast Cancer"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE3"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Arm 1（ Experimental）：FWD1802 150 mg orally once daily",
+              "type": "DRUG"
+            },
+            {
+              "name": "Arm 2 (Active Comparator): Physician's Choice Endocrine Therapy (PCET)",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n1. Voluntarily agree to participate and sign informed consent\n2. Female aged \\>=18 years\n3. Histologically/cytologically confirmed locally advanced or metastatic ER+ and HER2- breast cancer (ER+: \\>10% nuclei staining; HER2-: IHC 0, 1+, or 2+ with ISH negative)\n4. Willing to provide blood sample for ESR1 mutation testing by central lab (Guangzhou Burning Rock Medical Laboratory), confirmed ESR1 mutation\n5. Postmenopausal status (defined by: bilateral oophorectomy; age \\>=60; or age \\<60 with amenorrhea \\>=12 months and postmenopausal E2/FSH levels, or chemotherapy-induced amenorrhea \\>=12 months, or on SERM with postmenopausal E2/FSH)\n6. Peri-/premenopausal females must receive and maintain LHRH agonist therapy starting \\>=14 days before study treatment\n7. Prior treatment: no prior SERD or ER PROTAC except fulvestrant; adjuvant ET \\>=2 years with recurrence within 2 years or after treatment end, or \\>=1 line of palliative ET; \\<=2 lines of palliative ET; \\<=1 line of palliative chemotherapy; \\<=1 line of palliative CDK4/6 inhibitor\n8. ECOG performance status 0 or 1\n9. At least one measurable lesion per RECIST v1.1 confirmed by BICR (not brain/skin metastasis)\n10. Expected survival \\>=3 months\n11. Adequate organ and bone marrow function: ANC \\>=1.5x10\\^9/L, PLT \\>=100x10\\^9/L, HGB \\>=100g/L; TBIL \\<=1.5xULN; ALT/AST \\<=3xULN (\\<=5xULN with liver metastasis); Scr \\<=1.5xULN or Clcr \\>=50mL/min; APTT \\<=1.5xULN; INR/PT \\<=1.5xULN; LVEF \\>50%\n12. Negative pregnancy test within 7 days before first dose for females of childbearing potential; effective contraception for 6 months after last dose\n\nExclusion Criteria:\n\n1. Leptomeningeal metastasis, carcinomatous meningitis, spinal cord compression, brain edema, or clinically symptomatic/unstable CNS metastasis\n2. Heavy tumor burden or symptomatic visceral crisis, including diffuse liver metastasis, liver metastasis invading/compressing major vessels, or liver involvement \\>50%\n3. Unstable pleural/pericardial effusion or lymphangitic carcinomatosis\n4. GI disorders affecting oral drug absorption (inability to swallow, need IV nutrition, prior GI resection affecting absorption, Crohn's disease, ulcerative colitis, etc.)\n5. Inadequate washout from prior therapies (\\<4 weeks for investigational drugs; \\<2 weeks for CDK4/6i/mTORi/chemotherapy/immunotherapy; \\<2 weeks for palliative radiotherapy/hormonal therapy; \\<2 weeks or 5 half-lives for CYP3A4 inhibitors/inducers, PPI, P-gp inhibitors)\n6. Major surgery within 4 weeks before first dose\n7. Other malignancy within 5 years (except cured basal/squamous cell skin cancer, cervical carcinoma in situ, papillary thyroid cancer, ductal carcinoma in situ)\n8. Interstitial lung disease or active pneumonia evidence on CT within 4 weeks\n9. Uncontrolled hypertension (SBP \\>160mmHg or DBP \\>100mmHg)\n10. Active HBV (HBsAg+ with HBV DNA \\>200IU/mL or \\>1000 copies/mL), active HCV, known HIV/AIDS\n11. Severe infection requiring systemic antibiotics within 14 days\n12. Arterial/venous thromboembolic events within 6 months\n13. Active cardiac disease or dysfunction (symptomatic bradycardia \\<50bpm, angina, NYHA \\>=3 heart failure, MI within 6 months, \\>=2 grade ventricular arrhythmia, QTcF \\>470ms, etc.)\n14. Severe hypersensitivity to study drugs or excipients\n15. Active or chronic corneal disease requiring treatment\n16. History of drug abuse, alcoholism, or drug addiction\n17. Live/attenuated vaccine within 4 weeks\n18. Organ transplant, allogeneic peripheral blood stem cell transplant, or bone marrow transplant\n19. Other conditions deemed unsuitable by investigator",
+          "healthyVolunteers": false,
+          "sex": "FEMALE",
+          "minimumAge": "18 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "The First Affiliated Hospital of Bengbu Medical University",
+              "city": "Bengbu",
+              "state": "Anhui",
+              "country": "China"
+            },
+            {
+              "facility": "The First Affiliated Hospital of USTC (Anhui Provincial Hospital)",
+              "city": "Hefei",
+              "state": "Anhui",
+              "country": "China"
+            },
+            {
+              "facility": "The Second Affiliated Hospital of Anhui Medical University",
+              "city": "Hefei",
+              "state": "Anhui",
+              "country": "China"
+            },
+            {
+              "facility": "Beijing Cancer Hospital",
+              "city": "Beijing",
+              "state": "Beijing Municipality",
+              "country": "China"
+            },
+            {
+              "facility": "The First Affiliated Hospital of Chongqing Medical University",
+              "city": "Chongqing",
+              "state": "Chongqing Municipality",
+              "country": "China"
+            },
+            {
+              "facility": "Fujian Cancer Hospital",
+              "city": "Fuzhou",
+              "state": "Fujian",
+              "country": "China"
+            },
+            {
+              "facility": "The First Hospital of Lanzhou University",
+              "city": "Lanzhou",
+              "state": "Gansu",
+              "country": "China"
+            },
+            {
+              "facility": "Sun Yat-sen University Cancer Center",
+              "city": "Guangzhou",
+              "state": "Guangdong",
+              "country": "China"
+            },
+            {
+              "facility": "Sun Yat-sen Memorial Hospital, Sun Yat-sen University",
+              "city": "Guangzhou",
+              "state": "Guangdong",
+              "country": "China"
+            },
+            {
+              "facility": "Huizhou First People's Hospital",
+              "city": "Huizhou",
+              "state": "Guangdong",
+              "country": "China"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07776613",
+          "briefTitle": "A Study of Romosozumab in People With Breast Cancer and Osteoporosis"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "The researchers are doing this study to see if romosozumab is effective at helping with bone formation in people with metastatic breast cancer (MBC) that has spread to the bones. All participants will have osteoporosis. The researchers will also look at bone breakdown (resorption) in participants and determine if romosozumab is a safe treatment for osteoporosis in people with MBC that has spread to the bones."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Breast Cancer",
+            "Metastatic Breast Cancer (MBC)"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Romosozumab",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* ≥18 years of age at the time of giving informed consent;\n* Patients diagnosed with hormone-receptor positive (ER/PR \\>1%) metastatic breast cancer to bones on any endocrine therapy with or without targeted therapy (i.e. CDK 4/6 inhibitors, PI3K inhibitors, anti-HER2-therapy);\n* Evidence of osteoporosis on dual X-ray absorptiometry (DXA) scan; must following:\n* osteoporosis on dual X-ray absorptiometry (DXA) scan; or history of fragility fracture of the spine or hip; or of morphometric spine fracture;\n\nExclusion Criteria:\n\n* Prior therapy with a bone-modifying agent (intraveous bisphosphonates or subcutaneous denosumab) for metastatic bone disease;\n* 25 (OH) vitamin D levels \\< 20 ng/mL; Vitamin D repletion will be permitted and subjects will be be rescreened once 25 (OH) vitamin D level ³ 20 ng/mL;\n* History of myocardial infarction or stroke within the preceding year;\n* Current hyper- or hypocalcemia, defined as albumin-adjusted serum calcium outside the normal range per institutional standard (\\<8.5 or \\>10.5 mg/dL); Calcium repletion will be permitted and subjects will be be rescreened once values are within the institutional standard.\n* History of non-healed dental or oral surgery;\n* History of osteonecrosis of the jaw",
+          "healthyVolunteers": false,
+          "sex": "FEMALE",
+          "minimumAge": "18 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Memorial Sloan Kettering Basking Ridge (Limited Protocol Activities)",
+              "city": "Basking Ridge",
+              "state": "New Jersey",
+              "country": "United States"
+            },
+            {
+              "facility": "Memorial Sloan Kettering Monmouth (Limited Protocol Activities)",
+              "city": "Middletown",
+              "state": "New Jersey",
+              "country": "United States"
+            },
+            {
+              "facility": "Memorial Sloan Kettering Bergen (Limited Protocol Activities)",
+              "city": "Montvale",
+              "state": "New Jersey",
+              "country": "United States"
+            },
+            {
+              "facility": "Memorial Sloan Kettering Cancer Center @ Suffolk-Commack (Limited protocol activities)",
+              "city": "Commack",
+              "state": "New York",
+              "country": "United States"
+            },
+            {
+              "facility": "Memorial Sloan Kettering Westchester (Limited Protocol Activities)",
+              "city": "Harrison",
+              "state": "New York",
+              "country": "United States"
+            },
+            {
+              "facility": "Memorial Sloan Kettering Cancer Center",
+              "city": "New York",
+              "state": "New York",
+              "country": "United States"
+            },
+            {
+              "facility": "Memorial Sloan Kettering Nassau (Limited Protocol Activities)",
+              "city": "Uniondale",
+              "state": "New York",
+              "country": "United States"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06552091",
+          "briefTitle": "Guided Digital Self-Hypnosis Solution for Managing Hot Flashes in Patients Undergoing Adjuvant Hormone Therapy"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "Patients treated for breast cancer with hormone therapy (HT) suffer from hot flashes. This side effect impacts treatment adherence. Indeed, approximately 50% of women take less than 80% of the prescribed dose, and up to 50% abandon their treatment before the fifth year of prescription, significantly increasing the risk of recurrence. Moreover, these hot flashes strongly impact the quality of life. According to the CANTO study, these hot flashes can persist up to two years after diagnosis, affecting social relationships, return to work, and physical and mental health."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Breast Cancer Female"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "NA"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "self-hypnosis sessions",
+              "type": "OTHER"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Adult patient,\n* WHO ≤ 2,\n* Patient who is premenopausal, perimenopausal, or postmenopausal at diagnosis,\n* Patient being treated for non-metastatic breast cancer,\n* Ongoing adjuvant endocrine therapy, with or without concomitant anti-CDK 4/6 targeted therapy,\n* Patient reporting at least 50 hot flashes per week or at least 7 hot flashes per day\n* Patient has a computer device capable of accessing the self-hypnosis program link,\n* Information provided and informed consent signed,\n* Patient affiliated with the social security system.\n\nExclusion Criteria:\n\n* Male,\n* Patient with hearing impairments,\n* Patient with psychotic and/or cognitive disorders As assessed by the clinician,\n* Patient who does not understand the French language,\n* Patient not diagnosed with non-metastatic breast cancer,\n* Patient not undergoing anti-aromatase treatment,\n* Patient reporting fewer than 50 hot flashes per week or fewer than 7 hot flashes per day,\n* Prior participation in a hypnosis or self-hypnosis program before inclusion,\n* Patient participating in a therapeutic program related to hot flashes,\n* Patient already included in another therapeutic trial on the same topic,\n* Patient already included in another therapeutic trial with an experimental drug,\n* Pregnant or breastfeeding woman,\n* Patient deprived of liberty (including guardianship and curatorship).",
+          "healthyVolunteers": false,
+          "sex": "FEMALE",
+          "minimumAge": "18 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Institut de Cancerologie de Lorraine",
+              "city": "Vandœuvre-lès-Nancy",
+              "country": "France"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07441889",
+          "briefTitle": "HER2 FPBMC in Patients With Metastatic Breast and Prostate Cancer (AM006)"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "The purpose of this study is to understand the safety and estimate the efficacy of anti-CD3 x anti-HER2 bispecific antibody (HER2Bi) armed fresh peripheral blood mononuclear cells (HER2 FPBMC) for patients with metastatic breast or prostate cancer. Participants receive 5 weekly doses of CD33 FPBMC by intravenous infusion followed by 4 infusions every other week."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Breast Cancer",
+            "Prostate Cancer"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "HER2 FPBMC",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n1. Provision of signed and dated informed consent form\n2. Stated willingness to comply with all study procedures and availability for the duration of the study\n3. Age ≥ 18 years at the time of signing informed consent\n4. Expected survival ≥ 3 months in the judgment of the investigator\n5. ECOG PS 0-1\n6. Adequate Organ Function per the following criteria (within 10 days of study registration):\n\n   * Absolute lymphocyte count ≥ 400/mm3\n   * Absolute neutrophil count ≥ 1000/mm3\n   * Platelets ≥ 75,000/mm3\n   * Hemoglobin ≥ 9g/dL\n   * Serum creatinine \\< 2.0 mg/dL OR measured or calculated creatinine clearance ≥ 50 ml/mm\n   * Total bilirubin ≤ mg/dL\n   * Aspartate aminotransferase (AST) and Alanine aminotransferase (ALT) \\< 5.0 times normal\n7. Agreement to adhere to Lifestyle Considerations throughout study duration\n8. A diagnosis of either of the following:\n\n   a. Prostate Cancer: i. Histological and/or cytological confirmation of prostate adenocarcinoma. ii. Participants must have progressive mCRPC at screening iii. Serum testosterone levels \\<50 ng/dL during screening. iv. Must have progressed on at least one prior ARPI (abiraterone acetate, enzalutamide, apalutamide, or darolutamide).\n\n   v. Participants must have ≥1 metastatic lesion that is present on baseline CT, MRI, or bone scan obtained ≤28 days prior to registration.\n\n   b. Breast Cancer i. Histological and/or cytological confirmation of invasive breast cancer. ii. Participants must have previously treated metastatic breast cancer at screening. Metastatic breast cancer must be evaluable by RECIST 1.1 criteria.\n\niii. Must have progressed on at least two prior endocrine or targeted therapies or at least two lines of cytotoxic chemotherapy. If HER2 positive, then must have progressed on or been intolerant of at least one HER2 targeted therapy.\n\niv. Participants must have ≥1 metastatic lesion that is present on baseline CT, MRI, or bone scan obtained ≤28 days prior to registration.\n\nExclusion Criteria:\n\n1. Pregnancy (must have negative pregnancy test within 7 days prior to study registration) or lactation\n2. History of a recent myocardial infarction (within one year) or a past myocardial infarction (more than one year prior to enrollment) who are actively requiring nitroglycerine more than once per week\n3. Inadequate cardiac function, as defined as any of the following:\n\n   * Uncontrolled angina or severe ventricular arrhythmias\n   * Clinically significant pericardial disease\n   * History of myocardial infarction (MI) in the last year before registration\n   * Class 3 or higher New York Heart Association Congestive Heart Failure\n4. Has a diagnosis of immunodeficiency or is receiving chronic systemic steroid therapy or any other form of immunosuppressive therapy within 7 days prior to study registration. Replacement therapy (e.g., thyroxine, insulin, or physiologic corticosteroid replacement therapy for adrenal or pituitary insufficiency, etc.) is not considered a form of systemic treatment.\n5. Serious non-healing wound, ulcer, bone fracture, major surgical procedure, open biopsy or significant traumatic injury within 28 days prior to registration\n6. Active liver disease such as cirrhosis, chronic active hepatitis, or chronic persistent hepatitis\n7. Is HIV positive or has evidence of active Hepatitis C virus or active Hepatitis B virus.\n8. Active bleeding or a pathological condition that is associated with a high risk of bleeding (therapeutic anticoagulation is allowed)\n9. Has an active infection requiring systemic therapy\n10. A serious uncontrolled medical disorder that in the opinion of the Investigator may be jeopardized by the treatment with protocol therapy\n11. Has a known history of active TB (Bacillus Tuberculosis)\n12. Has received a live vaccine within 30 days of study registration.\n13. Treatment with any investigational agent within 3 weeks prior to study registration\n14. Active second malignancy requiring systemic treatment. Exceptions include basal cell carcinoma of the skin, treated cervical cancer, and squamous cell carcinoma of the skin\n15. Has active autoimmune disease that has required systemic treatment in the 2 years prior to registration (i.e., with use of disease modifying agents, corticosteroids or immunosuppressive drugs). Replacement therapy (e.g., thyroxine, insulin, or physiologic corticosteroid replacement therapy for adrenal or pituitary insufficiency, etc.) is not considered a form of systemic treatment.\n16. Has a history or current evidence of any condition, therapy, or laboratory abnormality that might confound the results of the trial, interfere with the patient's participation for the full duration of the trial, or is not in the best interest of the patient to participate, in the opinion of the treating investigator.\n17. Patient may be excluded if, in the opinion of the PI and investigator team, the patient is not capable of being compliant\n\nAdditional Exclusion Criteria for Patients with Prostate Cancer:\n\n1. Has small cell neuroendocrine carcinoma (pure or mixed) on prior or current histologic evaluation of primary or metastatic lesions\n2. Has an actionable BRCA1 or BRCA2 alteration, for which approved therapies are available, e.g., PARP inhibitors, unless these therapies are not appropriate for the participant as determined by the investigator or the participant refuses such therapy. Participants with one of these mutations and who have progressed on targeted therapy are eligible.\n\nAdditional Exclusion Criteria for Patients with Breast Cancer:\n\n1. Has an actionable BRCA1 or BRCA2 alteration, for which approved therapies are available, e.g., PARP inhibitors, unless these therapies are not appropriate for the participant as determined by the investigator or the participant refuses such therapy. Participants with one of these mutations and who have progressed on targeted therapy are eligible.\n2. Participants in visceral crisis at risk of immediately life-threatening complications in the short term, including participants with massive uncontrolled effusions (pleural, pericardial, and peritoneal), pulmonary lymphangitis, or liver involvement \\> 50%.",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "University of Virginia",
+              "city": "Charlottesville",
+              "state": "Virginia",
+              "country": "United States"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06785272",
+          "briefTitle": "Magnesium Trial in Acute Asthma in Emergency Department"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "Despite optimal initial emergency department (ED) therapy, 50% of children with severe acute asthma have ongoing moderate-severe respiratory distress. Guidelines recommend intravenous magnesium (IVMg) for them, yet evidence for IVMg efficacy is scant and disparate. While early small Randomized Controlled Trials (RCTs) suggested hospitalization benefit, recent large observational studies found no association between IVMg and improved outcomes. IVMg therapy is resource-intensive, can cause hypotension and demands close monitoring. Previous RCTs only assessed early Mg effect at 1-2 hours, overloo"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Asthma"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE3"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "magnesium sulfate",
+              "type": "DRUG"
+            },
+            {
+              "name": "Normal Saline",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion criteria:\n\n1. Age 2.00-17.99 years (prior to 18th birthday),\n2. Diagnosis of asthma, defined as an asthma or probable asthma diagnosis/asthma-like phenotype made by a physician (this includes ED physician) in a patient who in the opinion of the treating ED physician requires therapy for acute asthma in the ED (GINA asthma guidelines, 2024).\n3. Moderate-severe asthma after initial therapy with 3 treatments of inhaled salbutamol and ipratropium, defined as an eligibility PRAM ≥5, indicating a strong association with hospitalization.\n\nExclusion criteria:\n\n1. Receipt of IVMg within 24 hours prior to ED arrival.\n2. Need for airway support on arrival. (Airway support on arrival meeting exclusion criteria will include immediate need for high flow nasal cannula therapy, non-invasive CPAP/bi-PAP ventilation or invasive ventilation with endotracheal intubation, as decided by the attending Emergency Department (ED) physician. Supplemental oxygen therapy will not represent an exclusion criterion.)\n3. Known renal, chronic pulmonary, neurologic, cardiac or systemic disease: these may influence outcomes after Mg.\n4. Known hypersensitivity to Mg sulfate.\n5. Previous enrollment.\n6. Poor mastery of English and/or French language precluding informed consent understanding.\n7. No phone/email; unavailable for follow-up",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "2 Years",
+          "maximumAge": "17 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Alberta Children's Hospital",
+              "city": "Calgary",
+              "state": "Alberta",
+              "country": "Canada"
+            },
+            {
+              "facility": "Stollery Children's Hospital",
+              "city": "Edmonton",
+              "state": "Ontario",
+              "country": "Canada"
+            },
+            {
+              "facility": "McMaster Children's Hospital",
+              "city": "Hamilton",
+              "state": "Ontario",
+              "country": "Canada"
+            },
+            {
+              "facility": "Children's Hospital of Eastern Ontario",
+              "city": "Ottawa",
+              "state": "Ontario",
+              "country": "Canada"
+            },
+            {
+              "facility": "The Hospital for Sick Children",
+              "city": "Toronto",
+              "state": "Ontario",
+              "country": "Canada"
+            },
+            {
+              "facility": "CHU-Sainte Justine Hospital",
+              "city": "Montreal",
+              "state": "Quebec",
+              "country": "Canada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06216535",
+          "briefTitle": "Escitalopram in Asthma Patients With Frequent Exacerbation"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "Antidepressants, particularly selective serotonin reuptake inhibitors (SSRIs), such as escitalopram are widely used for mood and anxiety disorders. However, they have also been explored, with promising findings, for a variety of disorders outside of psychiatry. Clinical studies of SSRIs in depressed people with asthma were associated with decreased asthma exacerbations and improvement in asthma control. In this study, the number of asthma exacerbations will be assessed as the primary outcome measure in patients using escitalopram vs. placebo."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Asthma"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Escitalopram",
+              "type": "DRUG"
+            },
+            {
+              "name": "Placebo",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Moderate to severe persistent asthma\n* Treatment with medium to high dose inhaled corticosteroid (ICS) inhaler\n* Two or more severe asthma exacerbations (requiring ≥ 3 days of steroids) in the past year\n* If on a biologic therapy (e.g., benralizumab, dupilumab), must have been taking it for at least 6 months\n\nExclusion Criteria:\n\n* Current substance use disorder\n* Current tobacco use or greater than 10 pack-years lifetime use\n* Currently diagnosed with major depressive disorder, bipolar disorder, schizophrenia, or schizoaffective disorder\n* Currently taking an antidepressant",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "maximumAge": "75 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "UT Southwestern, 1440 Empire Central, Ste. LD4.100",
+              "city": "Dallas",
+              "state": "Texas",
+              "country": "United States"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07342803",
+          "briefTitle": "Efficacy, Safety, and Pharmacokinetics of LP-003 Injection in Allergic Asthma Patients"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "This is a multicenter, randomized, masked, active and placebo controlled, Phase II clinical study to evaluate the efficacy, safety, and pharmacokinetics of LP-003 injection in adult patients with moderate to severe persistent allergic asthma."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Allergic Asthma"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "LP-003 Injection",
+              "type": "BIOLOGICAL"
+            },
+            {
+              "name": "Omalizumab",
+              "type": "BIOLOGICAL"
+            },
+            {
+              "name": "Placebo",
+              "type": "BIOLOGICAL"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n1. Age ≥ 18 years and ≤ 75 years, no gender restriction;\n2. Body weight ≥ 40 kg;\n3. Diagnosed with bronchial asthma for at least 1 year according to the \"Guidelines for Prevention and Treatment of Bronchial Asthma (2020 Edition)\", and diagnosed with allergic asthma according to the \"Chinese Guidelines for the Diagnosis and Treatment of Allergic Asthma (2019 Edition)\" ; At least 1 asthma exacerbation in the year prior to screening (referring to GINA and Chinese guidelines, asthma exacerbation is defined as worsening of asthma symptoms requiring systemic glucocorticoid treatment for at least 3 days, and/or multiplying the dose of inhaled glucocorticoids for at least 3 days);\n4. Positive bronchial dilation test within 24 months prior to screening or at the time of screening;\n5. Subjects with at least one positive skin prick test or positive serum specific IgE test result for a relevant allergen within 12 months prior to randomization;\n6. Subjects who have received medium to high dose inhaled corticosteroids (ICS) treatment for at least 8 weeks prior to screening (fluticasone propionate \\>250 μg/day or equivalent dose of ICS, not exceeding fluticasone propionate 2000 μg/day or equivalent dose of ICS, as per the \"Guidelines for Prevention and Treatment of Bronchial Asthma (2020 Edition)\"), have maintained stable use for 4 weeks before randomization, with asthma remaining partially controlled or uncontrolled (defined as ACT score ≤ 19);\n7. Combined with at least one other asthma control medication (long-acting β2 receptor agonists (LABA), long-acting muscarinic antagonists (LAMA), leukotriene receptor antagonists (LTRA), and sustained-release theophylline treatment) and stable use for 4 weeks before randomization ;\n8. At screening, 40% \\< FEV1 \\< 80% of predicted value;\n9. Subjects who have no plans for pregnancy and agree to take effective contraceptive measures during the trial and for 6 months after the last dose of study treatment;\n10. Subjects who voluntarily sign the ICF, are able to understand and correctly fill out the assessment form, correctly use the PEF device and record the patient diary card, and attend follow-up visits as scheduled.Male or female, aged 18 to 75 years.\n\nExclusion Criteria:\n\n1. Allergic to the investigational product and its excipients or Xolair® ;\n2. Coexisting diseases other than asthma that may affect lung function, such as chronic obstructive pulmonary disease (COPD), allergic bronchopulmonary aspergillosis (ABPA), and bronchiectasis, which, in the investigator's judgment, may place the subject at inappropriate risk or affect the assessment of study results;\n3. Patients who have severe or uncontrolled diseases of the liver, kidneys, gastrointestinal tract, cardiovascular and cerebrovascular systems, hematopoietic system, urogenital system, endocrine system, nervous system, immune system, etc.;\n4. Clinically significant infection history within 4 weeks prior to randomization, as assessed by the investigator, affecting patient evaluation;\n5. Major surgery within 4 weeks prior to randomization or planned surgical procedures during the study period, or treatments that the investigator believes may affect patient evaluation;\n6. Known parasitic infection within 6 months prior to randomization;\n7. History of malignancy diagnosed within 5 years prior to screening;\n8. Clinically significant abnormalities in laboratory tests during the screening period and baseline, deemed unsuitable for participation by the investigator ;\n9. Positive test for human immunodeficiency virus (HIV) antibodies at screening, or positive for treponema pallidum antibodies (except RPR or TRUST negative), or positive for hepatitis B surface antigen (except HBV-DNA below the detection limit of the site), or positive for hepatitis B core antibody (except HBV-DNA below the detection limit of the site), or positive for hepatitis C virus (HCV) antibodies (except HCV RNA below the detection limit of the site);\n10. Still smoking or having quit smoking for less than 6 months at screening, or a history of smoking ≥10 pack-years \\[Smoking Index (pack-years) = daily smoking amount (packs) × smoking duration (years), 1 pack = 20 cigarettes\\];\n11. Used biological agents such as monoclonal antibodies, including investigational biological agents, within 3 months prior to screening or within 5 half-lives of the drug (whichever is longer);\n12. Received systemic immunosuppressants or systemic glucocorticoids (dose equivalent to prednisone \\>10 mg/day) for inflammatory or autoimmune diseases (such as rheumatoid arthritis, inflammatory bowel disease, systemic lupus erythematosus, etc.) within 8 weeks prior to screening or within 5 half-lives of the drug (whichever is longer);\n13. Specific allergen immunotherapy conducted within 3 months prior to screening;\n14. Live (attenuated) virus/bacterial vaccines administered or intravenous immunoglobulin used within 4 weeks prior to screening;\n15. Participation in other drug clinical trials within 3 months or 5 half-lives of the drug (whichever is longer) prior to screening;\n16. History of drug abuse, substance abuse, and/or excessive alcohol consumption within 1 year prior to screening;\n17. Pregnant or breastfeeding women;\n18. Any other condition that makes the subject unsuitable for participation in the trial as assessed by the investigator.",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "maximumAge": "75 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Ruijin Hospital",
+              "city": "Shanghai",
+              "country": "China"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06612294",
+          "briefTitle": "Asthma Symptom Perception Study"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "Asthma affects 8% of the United States population ages \\>60 years and causes considerable harm: older adults are 4 times more likely to die from asthma and have twice the risk of hospitalization. The burden of asthma is notably greater among minoritized older adults. Research suggests that perception of expiratory airflow limitation may be a major determinant of asthma outcomes in older adults, and that older adults are substantially less aware of airway obstruction than younger adults. These observations suggest that perception of airflow limitation is a potential target for improving outcome"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Asthma"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "NA"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "PEF Interventional Session",
+              "type": "BEHAVIORAL"
+            },
+            {
+              "name": "Control Sessions",
+              "type": "BEHAVIORAL"
+            },
+            {
+              "name": "Control Booster",
+              "type": "BEHAVIORAL"
+            },
+            {
+              "name": "Active booster",
+              "type": "BEHAVIORAL"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Age \\> 60 years\n* English or Spanish speaking\n* Self-report or physician diagnosis of asthma \\>1 year ago\n* Uncontrolled asthma\n\nExclusion Criteria:\n\n* Dementia\n* Chronic obstructive pulmonary disease (COPD), or other chronic respiratory illnesses,\n* Congestive Heart Failure (CHF, New York Heart Association \\[NYHA\\] stages 4-5)\n* Cigarette smoking \\>15 packs-years",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "60 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Ichan School of Medicine at Mount Sinai",
+              "city": "New York",
+              "state": "New York",
+              "country": "United States"
+            },
+            {
+              "facility": "Albert Einstein College of Medicine",
+              "city": "The Bronx",
+              "state": "New York",
+              "country": "United States"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07781657",
+          "briefTitle": "Study to Test Effects and Safety of RO7568282 in Early Symptomatic Alzheimer's Disease"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "This study aims to compare the effects of RO7568282 versus a placebo in people in the early stages of Alzheimer's disease (AD)."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Alzheimer's Disease"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "RO7568282",
+              "type": "DRUG"
+            },
+            {
+              "name": "Placebo",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Evidence of AD pathological process, as confirmed by either amyloid positron emission tomography (PET) scan or cerebrospinal fluid (CSF)\n* Mild cognitive impairment (MCI) or mild dementia due to AD\n* Able to swallow whole capsules\n* Body mass index (BMI) within the range of 18-34 kilograms per square metre (kg/m²) (at screening)\n* Availability of an appropriate study partner\n\nExclusion Criteria:\n\n* Any evidence of a condition other than AD that may affect cognition\n* Participants must not have unstable or clinically significant cardiovascular disease within the last year, chronic uncontrolled hypertension, or clinically significant electrocardiogram (ECG) abnormalities\n* History or presence of clinically significant cerebrovascular disease\n* Clinically significant cerebral abnormalities on magnetic resonance imaging (MRI)\n\nNote: Other protocol-defined inclusion/exclusion criteria may apply.",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "50 Years",
+          "maximumAge": "90 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Alzheimer's Research and Treatment Center",
+              "city": "Stuart",
+              "state": "Florida",
+              "country": "United States"
+            },
+            {
+              "facility": "Alzheimer?s Research and Treatment Center",
+              "city": "Wellington",
+              "state": "Florida",
+              "country": "United States"
+            },
+            {
+              "facility": "Conquest Research, LLC",
+              "city": "Winter Park",
+              "state": "Florida",
+              "country": "United States"
+            },
+            {
+              "facility": "Basil Clinical",
+              "city": "Laurelton",
+              "state": "New York",
+              "country": "United States"
+            },
+            {
+              "facility": "Royal Prince Alfred Hospital",
+              "city": "Camperdown",
+              "state": "New South Wales",
+              "country": "Australia"
+            },
+            {
+              "facility": "Royal Melbourne Hospital",
+              "city": "Parkville",
+              "state": "Victoria",
+              "country": "Australia"
+            },
+            {
+              "facility": "Groupement Hospitalier Est - Hôpital Neurologique",
+              "city": "Bron",
+              "country": "France"
+            },
+            {
+              "facility": "Gerontopole",
+              "city": "Toulouse",
+              "country": "France"
+            },
+            {
+              "facility": "Klinikum rechts der Isar der TU München",
+              "city": "München",
+              "country": "Germany"
+            },
+            {
+              "facility": "EUROMEDIS Sp z o o",
+              "city": "Szczecin",
+              "country": "Poland"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06014424",
+          "briefTitle": "Cannabidiol Medication Intervention Trial"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "CALM-IT is a Randomized, double-blind, placebo-controlled cross-over clinical trial. Safety and efficacy of cannabidiol (CBD) capsules assessed for managing agitation in patients with AD and to identify novel biomarkers of agitation severity and treatment response."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Alzheimer Disease"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "CBD",
+              "type": "DRUG"
+            },
+            {
+              "name": "Placebo",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n1. Males or females ≥55 years of age; female must be post-menopausal or must agree to comply with contraception requirements. Males should also abide by contraceptive requirements when the partner is a woman of childbearing potential. Acceptable methods of contraception include: combined (estrogen and progestogen containing) hormonal contraception associated with inhibition of ovulation, which may be oral, intravaginal, or transdermal; progestogen-only hormonal contraception associated with inhibition of ovulation, which may be oral, injectable, or implantable; intrauterine device or intrauterine hormone-releasing system; vasectomy of a female participant's male partner (with medical assessment and confirmation of vasectomy surgical success); bilateral tubal occlusion\n2. Diagnostic and Statistical Manual of Mental Disorders-5 (DSM 5) criteria for Major Neurocognitive Disorder due to possible AD. Patients with Major Neurocognitive Disorder due to multiple etiologies (AD and vascular) will be included\n3. Presence of clinically significant agitation based on the IPA definition at both screening and baseline\n4. If treated with cognitive-enhancing medications (cholinesterase inhibitors and/or memantine), dosage must be stable for at least 3 months prior to study randomization\n5. Availability of a primary caregiver to accompany the participant to study visits and to participate in the study. The primary caregiver must be sufficiently proficient in English to complete the required study assessments, as per investigator judgement and should spend at least 10 hours a week with the participant\n6. Willing and able to provide informed consent and/or have a Substitute Decision Maker (SDM) provide informed consent on behalf of the participant\n\nExclusion Criteria:\n\n1. Change in psychotropic medications less than the duration of 5 half-lives of the medication in question prior to screening (e.g., concomitant antidepressants or atypical antipsychotics) and any changes during study participation\n2. Contraindications to CBs, e.g. allergies to cannabis and cannabis products, potential clinically important drug-drug interactions (e.g. strong CYP3A4 inducers/inhibitors, anticonvulsants)\n3. Uncontrolled vascular disease, clinically important cerebrovascular disease or current uncontrolled cardiovascular disease (e.g. uncontrolled hypertension, ischemic heart disease, arrhythmia and severe heart failure, cardiovascular accident in the 3 months prior to Screening (V1)), as per investigator assessment\n4. Clinically significant liver disease, (e.g., serum alanine aminotransferase or aspartate aminotransferase \\> 2 x upper limit of normal (ULN), or total bilirubin \\> 1.5 x ULN) collected within one more of or at screening. The Investigator may decide to repeat the assessment to confirm clinical significance prior to screen failing the participant\n5. Clinically significant impaired renal function at screening, as per investigator assessment\n6. Currently meeting DSM 5 criteria for Major Depressive Episode Presence, or current substance dependence (excluding caffeine and nicotine) or history of other major psychiatric disorders or neurological conditions (e.g. psychotic disorders, schizophrenia, stroke, epilepsy)\n7. Clinically significant delusions and/or hallucinations (e.g. NPI-NH delusion/hallucinations subscore ≥4 or judgement of QI)\n8. Reported use of marijuana or cannabinoid-based medications, products or supplements (botanical or synthetic) within 1 week prior to randomization\n9. Systolic blood pressure (SBP) \\< 90 mmHg or \\> 150 mmHg or diastolic blood pressure (DBP) \\< 50mmHg or \\> 105 mmHg at screening or baseline (prior to randomization)",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "55 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "University of Calgary",
+              "city": "Calgary",
+              "state": "Alberta",
+              "country": "Canada"
+            },
+            {
+              "facility": "London Health Sciences Centre",
+              "city": "London",
+              "state": "Ontario",
+              "country": "Canada"
+            },
+            {
+              "facility": "Sunnybrook Health Sciences Centre",
+              "city": "Toronto",
+              "state": "Ontario",
+              "country": "Canada"
+            },
+            {
+              "facility": "Centre for Addiction and Mental Health",
+              "city": "Toronto",
+              "state": "Ontario",
+              "country": "Canada"
+            },
+            {
+              "facility": "Ontario Shores Centre for Mental Health Sciences",
+              "city": "Whitby",
+              "state": "Ontario",
+              "country": "Canada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06489548",
+          "briefTitle": "Assessment of Foralumab Safety and Modulation of Microglial Activation in Alzheimer's Disease"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "This phase 2a study will research the safety and tolerability of Foralumab, a human anti-CD3 antibody. An antibody is a molecule secreted by the immune system. These molecules are created to identify a specific pathogen. Previous data on experimental mice has suggested that Foralumab increases the immune system activity in the brain to reduce the inflammation of microglia, the brain's main immune cells. This combination of increased immune reactivity and less microglia inflammation may improve the immune response throughout the brain. Alzheimer's disease and other forms of dementia are charact"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Dementia",
+            "Alzheimers Disease",
+            "Mild Cognitive Impairment Due to Alzheimer's Disease"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Foralumab TZLS-401 50 µg",
+              "type": "DRUG"
+            },
+            {
+              "name": "Foralumab TZLS-401 100 µg",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n1. The Sponsor will rely on NIA-AA Alzheimer's Disease Diagnostic Guidelines for Early Symptomatic Alzheimer's Disease (AD) with a 20-30 MMSE score, Clinical Dementia Rating (CDR) global score of 0.5 or 1, and impaired memory performance below an education adjusted cut-off score on the Logical Memory II subscale delayed paragraph recall (LM-IIa) of the Wechsler Memory Scale- Revised (WMS-R) (127) (≥16 years: ≤8; 8-15 years: ≤4; 0-7 years: ≤2).\n2. Age between 60 and 85 years (inclusive).\n3. Good general health with no disease likely to interfere with the study assessments.\n4. On a stable medication regimen for eight weeks prior to the study and is anticipated to remain stable during the study.\n5. Subject is not pregnant, lactating, or of childbearing potential (i.e., women must be two years post-menopausal or surgically sterile). If a woman is of childbearing potential, her partner must use barrier contraception throughout the study.\n6. Amyloid-positive PET scan (performed only if the subject meets all other inclusion criteria). An amyloid-positive PET scan is classified by an SUVR composite score cutoff of 1.18 units. Prior evidence of amyloid positivity by PET or CSF will also be accepted for eligibility.\n7. Ability to understand and provide informed consent.\n8. Has availability of a study partner who has regular contact with the participant and knows him/her well.\n\nExclusion Criteria:\n\n1. Any significant neurologic disease including Parkinson's disease, stroke, multiinfarct dementia, frontotemporal dementia, Lewy body dementia, normal pressure hydrocephalus, brain tumor, brain hemorrhage with persistent neurologic deficits, progressive supra-nuclear palsy, seizure disorder, multiple sclerosis, or history of significant head trauma followed by persistent neurologic deficits or known structural brain abnormalities.\n2. Clinically significant or unstable medical conditions, including uncontrolled hypertension, uncontrolled diabetes, or significant cardiac, pulmonary, renal, hepatic, endocrine, or other systemic diseases.\n3. History of autoimmune disease.\n4. Current treatment with immunomodulatory or immunosuppressive drugs or corticosteroid administration by any route of administration (including nasal corticosteroids) within the past month.\n5. Major depressive disorder (within the past 1 year), or a history of bipolar disorder, or a history of schizophrenia.\n6. History of alcohol or substance abuse or dependence within the past two years.\n7. History of malignancy within the past 3 years.\n8. Clinically significant abnormalities in screening laboratories (defined as greater than mild on the FDA's vaccine toxicity grading scale).\n9. Participation in another clinical trial of an investigational drug concurrently or within the past 30 days.\n10. Low affinity TSPO binders (for PET ligand \\[18F\\]PBR06) determined by having a Thr/Thr polymorphism in the TSPO gene at screening.\n11. Sensitivity to florbetapir F18.\n12. Active COVID-19 disease.\n13. Amyloid-negative PET scan.\n14. COVID-19 vaccine within the past ten days or any other vaccine within the past seven days (at dosing)",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "60 Years",
+          "maximumAge": "85 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Center for Alzheimer Research and Treatment, Brigham and Women's Hospital",
+              "city": "Boston",
+              "state": "Massachusetts",
+              "country": "United States"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07496021",
+          "briefTitle": "Safety and Efficacy of L. Lactis CKDB001 in Subjects With Early Alzheimer's Disease"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "Randomized, Placebo-Controlled, Double-Blind, 24-Week Proof-of-Concept Study to Evaluate the Safety and Efficacy of L. Lactis CKDB001 in Subjects With Early Alzheimer's Disease"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Early Alzheimers Disease"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "NA"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "L. lactis CKDB001",
+              "type": "DRUG"
+            },
+            {
+              "name": "Placebo",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n1. Male and female adults aged ≥55 and ≤85 years at the time of written consent\n2. Subjects with a Korean Mini-Mental State Examination (K-MMSE) score of 20 to 28\n3. Have a global Clinical Dementia Rating (CDR) score of 0.5 to 1 and a CDR Memory Box score of 0.5 or greater\n4. Subjects who test positive for amyloid on Positron Emission Tomography (PET)\n\nExclusion Criteria:\n\n1. Subjects with clinically significant diseases other than Alzheimer's disease that may confound cognitive assessment\n\n   * History of central nervous system (CNS) diseases\n   * Active central nervous system (CNS) infection capable of affecting cognitive function, or a history of infection resulting in neurological sequelae\n   * Structural brain abnormalities identified on screening MRI that could account for cognitive impairment\n   * Abnormal thyroid function identified at screening\n   * Vitamin B12 deficiency identified at screening\n2. History of seizure disorder or epilepsy\n3. History or suspicion of alcohol or substance abuse/dependence\n4. History of psychiatric disorders, including schizophrenia, bipolar disorder, or clinically significant major depressive disorder, with current active symptoms\n5. History of malignancy diagnosed or recurrent within 5 years prior to screening\n6. History of a major cardiovascular event within 12 months prior to screening\n7. Cardiovascular disease requiring the administration of anticoagulants\n8. Severe or active infectious disease requiring treatment with antibiotics or antivirals within 4 weeks prior to randomization, or expected to require such treatment during the study period\n9. Clinically significant gastrointestinal disorders within 3 months prior to screening, or conditions that may lead to malabsorption\n10. Treatment with any disease-modifying therapy for Alzheimer's disease within 1 year prior to screening\n11. Initiation or dosage/regimen changes of symptomatic treatments for dementia within 12 weeks prior to screening\n12. Chronic use of medications acting on the CNS or those that may affect cognitive function within 8 weeks prior to screening\n13. Regular use of medications that may alter the gut microbiota within 4 weeks prior to screening",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "55 Years",
+          "maximumAge": "85 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Yonsei University Yongin Severance Hospital",
+              "city": "Gyeonggi-do",
+              "country": "South Korea"
+            },
+            {
+              "facility": "Yonsei University Severance Hospital",
+              "city": "Seoul",
+              "country": "South Korea"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06610305",
+          "briefTitle": "Ovarian Hormone Withdrawal, Anhedonia, and Reward Sensitivity in Women With Premenstrual Exacerbations of Depression"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "The goal of this clinical trial is to learn how hormonal changes over the menstrual cycle affect mood symptoms in reproductive-aged women with depression that worsens during the premenstrual period. The main questions it aims to answer are:\n\n--How do fluctuations in estradiol and progesterone across the menstrual cycle affect the ability to experience pleasure and the neural sensitivity to reward in hormone-sensitive, depressed women? And consequently, how does stabilizing the luteal phase decline in estrogen and progesterone (using estradiol patches and progesterone pills) affect these change"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Major Depressive Disorder"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE4"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Transdermal estradiol",
+              "type": "DRUG"
+            },
+            {
+              "name": "Progesterone",
+              "type": "DRUG"
+            },
+            {
+              "name": "Transdermal placebo patch",
+              "type": "DRUG"
+            },
+            {
+              "name": "placebo capsule",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Biologically female and between the ages of 18-45 years (45 set as upper limit to avoid endocrine changes associated with perimenopause).\n* Self-reported regular menstrual cycles between 25 and 35 days.\n* A previous diagnosis of major depressive disorder, with self-reported premenstrual worsening of symptoms.\n* If the woman has children, she must be at least 1 year postpartum.\n* English-speaking\n\nExclusion Criteria:\n\n* Pregnant, breastfeeding, or trying to become pregnant. Pregnancy status will be confirmed using a urine pregnancy test at the enrollment visit and again at the first visit of the second condition. Women will be instructed to use a barrier method of birth control during the study.\n* Taking any form of exogenous hormones or IUD, and must have ended previous use of hormonal preparations at least one month prior to the study. Women who were previously taking oral contraceptives or other hormonal medications must have one normal menstrual cycle (menstrual period) prior to enrollment in the study.\n* BMI less than 18 or greater than 29.\n* A personal history of any chronic medical condition that could confound the experimental protocol, including but not limited to metabolic or autoimmune disease, epilepsy, endometriosis, cancer, diabetes, cardiovascular, gastrointestinal, hepatic, renal, pulmonary disease, migraine with aura, hypertension, Parkinson's disease, chronic pain, and thromboembolic events.\n* A family history indicative of increased risk of breast cancer or thromboembolic disorders.\n* Current cigarette smoking.\n* A history of mania, psychosis, or substance use disorder.\n* Any recent history (last 12 months) of active suicidal ideation, or suicide attempt within the last 5 years.",
+          "healthyVolunteers": false,
+          "sex": "FEMALE",
+          "minimumAge": "18 Years",
+          "maximumAge": "45 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "University of North Carolina, Chapel Hill",
+              "city": "Chapel Hill",
+              "state": "North Carolina",
+              "country": "United States"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06766526",
+          "briefTitle": "Internet-based Support for Adjustment to Prostate Cancer"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "The study aims to study the efficacy of internet-based cognitive behavior therapy (ICBT) in reducing subjective distress and comorbid psychiatric symptoms in men diagnosed with prostate cancer. Participants who have been diagnosed with prostate cancer and are currently not undergoing or scheduled to undergo medical treatment will be recruited. Once recruited, they will be randomized to receive either a tailored, eight-week long ICBT intervention or an attention control group. Both group receive weekly support by a trained therapist."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Psychological Distress",
+            "Depression - Major Depressive Disorder",
+            "Insomnia",
+            "Anxiety",
+            "Prostate Cancer"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "NA"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Internet-based cognitive behavioral therapy",
+              "type": "BEHAVIORAL"
+            },
+            {
+              "name": "Non-directive support",
+              "type": "BEHAVIORAL"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Subjectively reported psychological symptoms and problems that have come about after a prostate cancer diagnosis.\n* A sum score above 19 on the primary outcome measure (Kessler-10).\n* An age of 18 or older.\n* Ability to speak, read, and write Swedish.\n* Access to a computer/laptop/tablet/smartphone and internet access.\n* Sufficient computer profiency to be able to use the treatment platform.\n\nExclusion Criteria:\n\n* Planned medical treatment or planned change in medication related to the prostate cancer during the treatment period.\n* Recently finished (within the past six months) medical treatment for prostate cancer.\n* Severe psychiatric or somatic conditions that impedes participation in the study.\n* Ongoing substance use problems.\n* Acute suicidality.\n* Other ongoing psychological treatment.\n* Psychopharmaceutic treatment that has been changed within the past month or with planned changes during the treatment phase.",
+          "healthyVolunteers": false,
+          "sex": "MALE",
+          "minimumAge": "18 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Department of Behavioral Sciences and Learning",
+              "city": "Linköping",
+              "country": "Sweden"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06963021",
+          "briefTitle": "NBI-1065845-MDD3026: Study to Assess the Efficacy and Safety of Osavampator as an Adjunctive Treatment in Participants With Major Depressive Disorder (MDD)"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "The study will evaluate the efficacy of osavampator (previously NBI-1065845) compared with placebo as an adjunctive treatment in participants with MDD on improving symptoms of depression."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Major Depressive Disorder"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE3"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Osavampator",
+              "type": "DRUG"
+            },
+            {
+              "name": "Placebo",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Key Inclusion Criteria:\n\n* Participant has a primary diagnosis of moderate or severe single episode or recurrent MDD or persistent depressive disorder.\n* Participant has had an inadequate response to oral antidepressant treatments in the current episode of depression.\n* Participant must have been taking oral antidepressants for at least 4 weeks and is willing to continue the same oral antidepressants at the same dose and frequency of administration throughout participation in the study.\n* Total Hamilton Depression Rating Scale-17 Item (HAM-D17) score ≥22 at screening and ≥20 at study baseline (Day 1).\n* Willing and able to comply with all study procedures and restrictions in the opinion of the investigator.\n\nKey Exclusion Criteria:\n\n* A current or prior psychiatric disorder diagnosis in the last 1 year that was the primary focus of treatment other than MDD.\n* Are considered by the investigator to be at imminent risk of suicide or injury to self or others.\n* Participants depressive symptoms have previously demonstrated nonresponse to electroconvulsive therapy (ECT) in the current major depressive episode.\n\nNote: Other protocol-defined inclusion and exclusion criteria may apply.",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Neurocrine Clinical Site",
+              "city": "Chino",
+              "state": "California",
+              "country": "United States"
+            },
+            {
+              "facility": "Neurocrine Clinical Site",
+              "city": "Los Angeles",
+              "state": "California",
+              "country": "United States"
+            },
+            {
+              "facility": "Neurocrine Clinical Site",
+              "city": "Stanford",
+              "state": "California",
+              "country": "United States"
+            },
+            {
+              "facility": "Neurocrine Clinical Site",
+              "city": "Aurora",
+              "state": "Colorado",
+              "country": "United States"
+            },
+            {
+              "facility": "Neurocrine Clinical Site",
+              "city": "Maitland",
+              "state": "Florida",
+              "country": "United States"
+            },
+            {
+              "facility": "Neurocrine Clinical Site",
+              "city": "Skokie",
+              "state": "Illinois",
+              "country": "United States"
+            },
+            {
+              "facility": "Neurocrine Clinical Site",
+              "city": "Bruges",
+              "country": "Belgium"
+            },
+            {
+              "facility": "Neurocrine Clinical Site",
+              "city": "Toronto",
+              "state": "Ontario",
+              "country": "Canada"
+            },
+            {
+              "facility": "Neurocrine Clinical Site",
+              "city": "Kuopio",
+              "country": "Finland"
+            },
+            {
+              "facility": "Neurocrine Clinical Site",
+              "city": "London",
+              "country": "United Kingdom"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06860958",
+          "briefTitle": "Roflumilast as an Adjunct to Antidepressants in Major Depressive Disorder Patients"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "Major depressive disorder (MDD) is one of the most common psychiatric disorders with serious socioeconomic consequences on daily life and health care costs. Despite the advent of newer antidepressants that target monoamine pathways, nearly 50% of patients have no response to first-line antidepressant therapy. Thus, a combination of medications with different strategies at the beginning of treatment could provide further therapeutic benefits to MDD patients"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Depressive Disorder, Major"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE3"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Fluoxetine",
+              "type": "DRUG"
+            },
+            {
+              "name": "Roflumilast",
+              "type": "DRUG"
+            },
+            {
+              "name": "Placebo",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n1. Patients with age greater than 18 years old.\n2. Patients with Ham-D score at least 18 with item 1 depressed mood scored 2 or greater are eligible.\n\nExclusion Criteria:\n\n1. Patients with bipolar I or bipolar II disorder; eating disorders, personality disorders, and mental retardation, current diagnosis anxiety disorders (except for specific phobia), mental disorder due to general medical condition; met criteria for substance dependence or abuse in the previous three months; have a concurrent medical illness or history of seizures that would contraindicate use of the study medication and are receiving Electroconvulsive therapy (ECT).\n2. Pregnant women or women not using medically accepted means of birth control are excluded.\n3. Persons who score greater than 2 on the suicide item of the Ham-D, or who are judged to have significant suicidal ideation or potential in the view of an investigator, are excluded.\n4. Patients who are required to be free of all psychotropic except for escitalopram and anti-inflammatory medications for at least four weeks before study entry.",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "maximumAge": "65 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Tanta Unuversity",
+              "city": "Tanta",
+              "country": "Egypt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06518694",
+          "briefTitle": "Beta-blOckers discoNtinuation in Patients Presenting Heart FaIlure With REcovered Left Ventricular Ejection Fraction"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "A significant proportion of patients initially diagnosed with heart failure and a reduced left ventricular ejection fraction (LVEF\\<40%, HFrEF) presents a substantial improvement in response to evidence-based medical and device therapies. Some of these patients (estimated from 20 to 30%) even display a complete normalization of LVEF (i.e., \\>50%) and are now recognized as a specific sub-group of patients named Heart Failure with recovered Ejection Fraction (HFrecovEF). Different studies have shown that reverse remodeling with recovery of cardiac function and stabilization of HF symptoms are as"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Heart Failure"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE3"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Βeta-Blockers discontinued (with tapering)",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n1. Age ≥ 18 years-old\n2. Established diagnosis of HF for more than 12 months, from an ischemic or a non-ischemic origin\n3. With a documented history of reduced left ventricular ejection fraction (LVEF ≤ 45%), followed by a normalisation of LVEF (≥ 50 % for the last 6 months) assessed by cardiac echography.\n4. With a left ventricular end diastolic volume indexed to body surface area (LVEDVi) within the normal range (≤74ml/m2 in men and ≤61 ml/m2 in women)\n5. No or mild symptoms of HF (defined as NYHA functional class I or II)\n6. No heart failure-related hospital admission within the last six months\n7. Currently receiving a beta-blocker indicated for chronic heart failure (i.e. bisoprolol or carvedilol or metoprolol or nebivolol) whatever the dose used, for at least 12 months\n8. And receiving the guideline-directed optimal medical therapy for at least 12 months (i.e., maximal tolerated dose of SGLT2 inhibitors, and of RAAS blocker (Angiotensin receptor neprilysin inhibitor OR Angiotensin-converting-enzyme-inhibitors OR Angiotensin II receptors blockers), and MRA if tolerated). Loop diuretics use is adjusted to congestive signs according to physicians' decision.\n\n   No initiation or major adjustment in heart failure therapies should have occurred during the 3 months prior to study inclusion.\n9. With or without ICD\n10. Ability to provide written informed consent to participate to the study\n11. Patient affiliated to Social Security\n\nExclusion Criteria:\n\n1. Atrial, supra-ventricular, or ventricular arrhythmias, in the last 12 months and/or requiring beta-blockers according to investigator.\n2. Uncontrolled arterial hypertension according to investigator decision.\n3. Symptomatic angina or evidence of infra-clinic myocardial ischemia requiring beta-blockers according to investigator decision.\n4. Cardiac resynchronization therapy\n5. Extra-cardiac conditions requiring beta-blockers (migraine, essential tremor, prevention of bleeding from esophageal varices in patients with liver cirrhosis, adrenergic symptoms of hyperthyroidism…) according to investigator decision.\n6. History of severe outcomes at beta-blockers interruption: HF relapse, occurrence of arrythmias\n7. Severe valvulopathy, restrictive, infiltrative or hypertrophic cardiomyopathy, constrictive pericarditis, or acute myocarditis within 3 months prior to inclusion Visit.\n8. Planned coronary, carotid, or peripheral artery revascularization known at the day of inclusion\n9. Chronic renal failure with eGFR \\<20mL/Min per 1.73m² (CKD-Epi) at inclusion\n10. Hepatic insufficiency classified as Child-Pugh B or C at the inclusion Visit.\n11. Any past solid organ transplantation or planned organ transplantation within 12 months\n12. Any condition other than HF that could limit survival to less than one year\n13. Pregnancy or breastfeeding women or women of childbearing potential without adequate contraceptive method\n14. Current participation in another interventional trial.\n15. Patient under legal protection (protection of the court, or in curatorship or guardianship).\n16. Any disorder, unwillingness or inability, which in investigator's opinion, might jeopardise the patient's safety or compliance with the protocol",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Hôpital Européen Georges Pompidou",
+              "city": "Paris",
+              "state": "IDF",
+              "country": "France"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07352891",
+          "briefTitle": "Digital Remote Management Versus Usual Care for Optimization of Guideline-directed Medical Therapy in Patients With Heart Failure and Reduced Ejection Fraction: a Multicentre, Randomised, Controlled Trial (DigiCare-HFrEF)"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "DigiCare-HFrEF is an investigator-initiated, multicentre, randomised, open-label, endpoint-blinded, superiority trial designed to evaluate whether a structured digital remote-management platform can optimise guideline-directed medical therapy (GDMT) in patients with heart failure with reduced ejection fraction (HFrEF) after hospital discharge. Eligible adults (≥18 years) with a confirmed diagnosis of HFrEF within the past 3 months (left ventricular ejection fraction ≤40%) who are not optimally treated with GDMT-defined as at least two of the four foundational drug classes"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Heart Failure With Reduced Ejection Fraction"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "NA"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Digital Remote Management",
+              "type": "OTHER"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n1. Adults aged ≥18 years.\n2. Hospitalised at a secondary or tertiary hospital with established heart failure care capacity.\n3. Diagnosed with HFrEF within the past 3 months according to the 2022 ACC/AHA/HFSA guideline diagnostic pathway, including: LVEF ≤40% by echocardiography; typical heart-failure symptoms and/or signs; and exclusion of non-HF causes of symptoms.\n4. Not optimized on guideline-directed medical therapy (GDMT) at enrollment, defined as at least two of the following four foundational drug classes not initiated or administered at \\<50% target dose.\n5. Written informed consent provided.\n\nExclusion Criteria:\n\n1. Absolute contraindication to heart failure pharmacotherapy.\n2. History of heart transplantation or currently on a transplant waiting list.\n3. Receiving or planning implantation of a left ventricular assist device.\n4. Pregnant or breastfeeding women.\n5. Organ transplantation within the past 12 months.\n6. Unable to use the remote management platform as required (e.g., cognitive impairment or lack of caregiver support).\n7. Unable to perform blood pressure or body-weight monitoring (e.g., severe limb disability).\n8. Unable to express willingness or comply with follow-up requirements (e.g., unable to use internet-enabled devices).\n9. Any other condition judged by the investigator to make the patient unsuitable for participation.",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Beijing Anzhen Hospital, Capital Medical University, Beijing, China",
+              "city": "Beijing",
+              "country": "China"
+            },
+            {
+              "facility": "Beijing Tongren Hospital, Capital Medical University, Beijing, China",
+              "city": "Beijing",
+              "country": "China"
+            },
+            {
+              "facility": "The First Affiliated Hospital of Dalian Medical University, Dalian, China",
+              "city": "Dalian",
+              "country": "China"
+            },
+            {
+              "facility": "The First Hospital of Jilin University, Changchun, China",
+              "city": "Jilin City",
+              "country": "China"
+            },
+            {
+              "facility": "The Second Affiliated Hospital of Nanchang University, Nanchang, China",
+              "city": "Nanchang",
+              "country": "China"
+            },
+            {
+              "facility": "Ruijin Hospital, Shanghai Jiao Tong University School of Medicine, Shanghai, China",
+              "city": "Shanghai",
+              "country": "China"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06979726",
+          "briefTitle": "Gator SCALES-WHF: SubCutaneous Administration of Lasix to Eliminate Symptoms of Worsening Heart Failure"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "The primary objective of the study is to develop, implement, and evaluate a site-specific clinical pathway for at-home treatment of eligible patients presenting to the clinic with worsening heart failure.\n\nThe secondary objectives are:\n\n1. To evaluate patient factors related to parenteral decongestion at home.\n2. To evaluate the safety and device operation of Lasix ONYU treatment under circumstances that mimic real-world use.\n3. To identify opportunities for process improvement before the routine implementation of the new clinical pathway."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Heart Failure",
+            "Volume Overload"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE4"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Lasix ONYU",
+              "type": "DRUG"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n1. Age 18 or above\n2. Previously diagnosed with Congestive Heart Failure (HFpEF or HFrEF)\n3. Fluid overload due to worsening HF requiring parenteral diuretic treatment as assessed by at least 2 of the following:\n\n   1. BNP \\> 200\n   2. JVP \\> 10cmH20\n   3. Presence of S3\n   4. LE Edema\n   5. Weight gain of \\> 5lbs in the past 5 days\n4. Failed oral uptitration of loop diuretic over the prior 5 days or presented with symptoms too advance to justify additional oral uptitration attempts to resolve congestion symptoms.\n5. Expected to require a minimum of three days of parenteral diuretic treatment\n6. Written informed consent\n7. Able and willing to operate Lasix ONYU and comply with study requirements or has a caregiver who can assume these roles.\n\nExclusion Criteria:\n\n1. Age above 80 years\n2. Unable or unwilling to provide informed consent.\n3. Any medical condition or circumstances that would require further clinical investigation or hospitalization\n4. Presence or history of electrolyte abnormalities that may be exacerbated by parenteral loop diuretic treatment\n5. Home or current living environment not suitable for outpatient management and diuresis\n6. Pregnant or breastfeeding\n7. Unable to comply with clinic-required follow up procedure\n8. Baseline chronic renal disease with CKD Stage V\n9. Any surgical or medical condition which, in the opinion of the investigator, may pose an undue risk to the subject, interfere with participation in the study or which may affect the integrity of the data",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "maximumAge": "80 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "University of Florida",
+              "city": "Gainesville",
+              "state": "Florida",
+              "country": "United States"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07631780",
+          "briefTitle": "SURE-HF: Urinary Sodium-Guided Diuretic Therapy in Heart Failure"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "descriptionModule": {
+          "briefSummary": "The SURE-HF trial is a pragmatic, multicentre, randomized controlled study evaluating natriuresis-guided optimization of intravenous loop diuretic therapy in patients hospitalized with worsening heart failure (WHF). The study aims to determine whether serial urinary sodium assessment combined with a structured decongestive treatment algorithm improves decongestion, reduces the need for therapy escalation, and enhances discharge readiness compared with standard care.\n\nA total of 260 participants will be randomized in a 3:1 ratio to natriuresis-guided decongestive strategies"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Worsening Heart Failure",
+            "Congestion",
+            "Heart Failure"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "NA"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "name": "Furosemide",
+              "type": "DRUG"
+            },
+            {
+              "name": "Horiba LAQUAtwin B-722",
+              "type": "DEVICE"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Age ≥18 years.\n* Hospital admission due to WHF (≤24 h) with symptoms and signs of congestion (e.g., dyspnea, orthopnea, peripheral edema, weight gain, signs of pulmonary congestion) requiring intravenous diuretic therapy.\n* Previous (at least two days before hospitalization) LP therapy at any dose.\n* Provision of written informed consent.\n\nExclusion Criteria:\n\n* Acute coronary syndrome (myocardial infarction or unstable angina) within the previous 30 days.\n* Acute heart failure requiring urgent invasive intervention (e.g., pulmonary edema requiring mechanical ventilation, cardiogenic shock, need for mechanical circulatory support, acute mechanical causes such as acute valvular dysfunction, cardiac tamponade).\n* Current admission to an intensive care unit or cardiac intensive care unit.\n* Systolic blood pressure ≤90 mmHg and/or requirement for inotropic or vasopressor support, including hypertensive emergency or hemodynamic instability due to clinically significant arrhythmias.\n* Recent use (≤48 hours) of inotropic agents.\n* Requirement for renal replacement therapy at enrollment.\n* Anemia with Hb \\<70 g/l or haematocrit \\<25%, or a history of blood transfusion within the 14 days prior to screening, or active life-threatening GI bleeding\n* Significant comorbidities affecting diuresis or sodium-water balance (e.g., liver cirrhosis with ascites, nephrotic syndrome, severe hypoalbuminemia, pulmonary embolism, severe infection).\n* Pregnancy or breastfeeding.\n* Active malignancy.\n* Any major solid organ transplant recipient or planned/ anticipated organ transplant within 1 year.\n* Inability to comply with the study protocol (e.g., cognitive impairment, unwillingness to cooperate, participation in another interventional clinical trial).",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years"
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "City Multidisciplinary Hospital No. 1",
+              "city": "Aktobe",
+              "country": "Kazakhstan"
+            },
+            {
+              "facility": "West Kazakhstan Marat Ospanov Medical University",
+              "city": "Aktobe",
+              "country": "Kazakhstan"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

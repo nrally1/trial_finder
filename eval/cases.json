@@ -1,0 +1,525 @@
+{
+ "about": "Hand-written patient descriptions with the expected profile and, for each trial in the snapshot for that condition, whether this person meets that trial's age, sex and pregnancy rules (labelled by hand from each trial's criteria). 'eligible' means nothing the person stated rules them out; 'ineligible' means a stated fact breaks one of those rules.",
+ "cases": [
+  {
+   "id": "t2d-1",
+   "text": "I'm a 55 year old woman in Ohio with type 2 diabetes.",
+   "expected": {
+    "conditions": [
+     "type 2 diabetes"
+    ],
+    "age": 55,
+    "sex": "female",
+    "pregnant": null,
+    "state": "Ohio",
+    "country": "United States"
+   },
+   "labels": {
+    "NCT07546929": "eligible",
+    "NCT07409714": "ineligible",
+    "NCT06461377": "eligible",
+    "NCT07149610": "eligible"
+   }
+  },
+  {
+   "id": "t2d-2",
+   "text": "My son is 16 and has type 2 diabetes, we live in Pittsburgh, Pennsylvania",
+   "expected": {
+    "conditions": [
+     "type 2 diabetes"
+    ],
+    "age": 16,
+    "sex": "male",
+    "pregnant": null,
+    "state": "Pennsylvania",
+    "country": "United States"
+   },
+   "labels": {
+    "NCT07546929": "ineligible",
+    "NCT07409714": "eligible",
+    "NCT06461377": "ineligible",
+    "NCT07149610": "ineligible"
+   }
+  },
+  {
+   "id": "t2d-3",
+   "text": "72 yo man, type II diabetes, living in Italy",
+   "expected": {
+    "conditions": [
+     "type 2 diabetes"
+    ],
+    "age": 72,
+    "sex": "male",
+    "pregnant": null,
+    "state": null,
+    "country": "Italy"
+   },
+   "labels": {
+    "NCT07546929": "eligible",
+    "NCT07409714": "ineligible",
+    "NCT06461377": "ineligible",
+    "NCT07149610": "eligible"
+   }
+  },
+  {
+   "id": "t2d-4",
+   "text": "I'm 30, pregnant, and was just diagnosed with diabetes. I live in Texas.",
+   "expected": {
+    "conditions": [
+     "type 2 diabetes"
+    ],
+    "age": 30,
+    "sex": null,
+    "pregnant": true,
+    "state": "Texas",
+    "country": "United States"
+   },
+   "labels": {
+    "NCT07546929": "eligible",
+    "NCT07409714": "ineligible",
+    "NCT06461377": "ineligible",
+    "NCT07149610": "ineligible"
+   }
+  },
+  {
+   "id": "bc-1",
+   "text": "48-year-old woman with breast cancer in Boston",
+   "expected": {
+    "conditions": [
+     "breast cancer"
+    ],
+    "age": 48,
+    "sex": "female",
+    "pregnant": null,
+    "state": "Massachusetts",
+    "country": "United States"
+   },
+   "labels": {
+    "NCT07958743": "eligible",
+    "NCT07776613": "eligible",
+    "NCT06552091": "eligible",
+    "NCT07441889": "eligible"
+   }
+  },
+  {
+   "id": "bc-2",
+   "text": "I'm a 60 year old man with breast cancer",
+   "expected": {
+    "conditions": [
+     "breast cancer"
+    ],
+    "age": 60,
+    "sex": "male",
+    "pregnant": null,
+    "state": null,
+    "country": null
+   },
+   "labels": {
+    "NCT07958743": "ineligible",
+    "NCT07776613": "ineligible",
+    "NCT06552091": "ineligible",
+    "NCT07441889": "eligible"
+   }
+  },
+  {
+   "id": "bc-3",
+   "text": "34F, breast cancer, currently pregnant, live in France",
+   "expected": {
+    "conditions": [
+     "breast cancer"
+    ],
+    "age": 34,
+    "sex": "female",
+    "pregnant": true,
+    "state": null,
+    "country": "France"
+   },
+   "labels": {
+    "NCT07958743": "eligible",
+    "NCT07776613": "eligible",
+    "NCT06552091": "ineligible",
+    "NCT07441889": "ineligible"
+   }
+  },
+  {
+   "id": "as-1",
+   "text": "My daughter is 9 and has asthma. We're in Toronto, Canada.",
+   "expected": {
+    "conditions": [
+     "asthma"
+    ],
+    "age": 9,
+    "sex": "female",
+    "pregnant": null,
+    "state": "Ontario",
+    "country": "Canada"
+   },
+   "labels": {
+    "NCT06785272": "eligible",
+    "NCT06216535": "ineligible",
+    "NCT07342803": "ineligible",
+    "NCT06612294": "ineligible"
+   }
+  },
+  {
+   "id": "as-2",
+   "text": "I'm 40 with severe asthma, living in California",
+   "expected": {
+    "conditions": [
+     "asthma"
+    ],
+    "age": 40,
+    "sex": null,
+    "pregnant": null,
+    "state": "California",
+    "country": "United States"
+   },
+   "labels": {
+    "NCT06785272": "ineligible",
+    "NCT06216535": "eligible",
+    "NCT07342803": "eligible",
+    "NCT06612294": "ineligible"
+   }
+  },
+  {
+   "id": "as-3",
+   "text": "68 year old male, asthma, Florida",
+   "expected": {
+    "conditions": [
+     "asthma"
+    ],
+    "age": 68,
+    "sex": "male",
+    "pregnant": null,
+    "state": "Florida",
+    "country": "United States"
+   },
+   "labels": {
+    "NCT06785272": "ineligible",
+    "NCT06216535": "eligible",
+    "NCT07342803": "eligible",
+    "NCT06612294": "eligible"
+   }
+  },
+  {
+   "id": "as-4",
+   "text": "I am 80 and have had asthma most of my life",
+   "expected": {
+    "conditions": [
+     "asthma"
+    ],
+    "age": 80,
+    "sex": null,
+    "pregnant": null,
+    "state": null,
+    "country": null
+   },
+   "labels": {
+    "NCT06785272": "ineligible",
+    "NCT06216535": "ineligible",
+    "NCT07342803": "ineligible",
+    "NCT06612294": "eligible"
+   }
+  },
+  {
+   "id": "ad-1",
+   "text": "My dad is 78 and was diagnosed with Alzheimer's. We live in New Jersey.",
+   "expected": {
+    "conditions": [
+     "alzheimer's disease"
+    ],
+    "age": 78,
+    "sex": "male",
+    "pregnant": null,
+    "state": "New Jersey",
+    "country": "United States"
+   },
+   "labels": {
+    "NCT07781657": "eligible",
+    "NCT06014424": "eligible",
+    "NCT06489548": "eligible",
+    "NCT07496021": "eligible"
+   }
+  },
+  {
+   "id": "ad-2",
+   "text": "My mother has early Alzheimer's, she's 88",
+   "expected": {
+    "conditions": [
+     "alzheimer's disease"
+    ],
+    "age": 88,
+    "sex": "female",
+    "pregnant": null,
+    "state": null,
+    "country": null
+   },
+   "labels": {
+    "NCT07781657": "eligible",
+    "NCT06014424": "eligible",
+    "NCT06489548": "ineligible",
+    "NCT07496021": "ineligible"
+   }
+  },
+  {
+   "id": "ad-3",
+   "text": "52 year old with memory loss, the doctor thinks it might be Alzheimer's",
+   "expected": {
+    "conditions": [
+     "alzheimer's disease"
+    ],
+    "age": 52,
+    "sex": null,
+    "pregnant": null,
+    "state": null,
+    "country": null
+   },
+   "labels": {
+    "NCT07781657": "eligible",
+    "NCT06014424": "ineligible",
+    "NCT06489548": "ineligible",
+    "NCT07496021": "ineligible"
+   }
+  },
+  {
+   "id": "mdd-1",
+   "text": "I'm a 29 year old woman dealing with major depression, in Chicago",
+   "expected": {
+    "conditions": [
+     "depression"
+    ],
+    "age": 29,
+    "sex": "female",
+    "pregnant": null,
+    "state": "Illinois",
+    "country": "United States"
+   },
+   "labels": {
+    "NCT06610305": "eligible",
+    "NCT06766526": "ineligible",
+    "NCT06963021": "eligible",
+    "NCT06860958": "eligible"
+   }
+  },
+  {
+   "id": "mdd-2",
+   "text": "I'm a 70-year-old man with depression",
+   "expected": {
+    "conditions": [
+     "depression"
+    ],
+    "age": 70,
+    "sex": "male",
+    "pregnant": null,
+    "state": null,
+    "country": null
+   },
+   "labels": {
+    "NCT06610305": "ineligible",
+    "NCT06766526": "eligible",
+    "NCT06963021": "eligible",
+    "NCT06860958": "ineligible"
+   }
+  },
+  {
+   "id": "mdd-3",
+   "text": "25 yo pregnant woman struggling with depression",
+   "expected": {
+    "conditions": [
+     "depression"
+    ],
+    "age": 25,
+    "sex": "female",
+    "pregnant": true,
+    "state": null,
+    "country": null
+   },
+   "labels": {
+    "NCT06610305": "ineligible",
+    "NCT06766526": "ineligible",
+    "NCT06963021": "eligible",
+    "NCT06860958": "ineligible"
+   }
+  },
+  {
+   "id": "hf-1",
+   "text": "I'm 85 with congestive heart failure, live in Arizona",
+   "expected": {
+    "conditions": [
+     "heart failure"
+    ],
+    "age": 85,
+    "sex": null,
+    "pregnant": null,
+    "state": "Arizona",
+    "country": "United States"
+   },
+   "labels": {
+    "NCT06518694": "eligible",
+    "NCT07352891": "eligible",
+    "NCT06979726": "ineligible",
+    "NCT07631780": "eligible"
+   }
+  },
+  {
+   "id": "hf-2",
+   "text": "62 year old man with heart failure in Ohio",
+   "expected": {
+    "conditions": [
+     "heart failure"
+    ],
+    "age": 62,
+    "sex": "male",
+    "pregnant": null,
+    "state": "Ohio",
+    "country": "United States"
+   },
+   "labels": {
+    "NCT06518694": "eligible",
+    "NCT07352891": "eligible",
+    "NCT06979726": "eligible",
+    "NCT07631780": "eligible"
+   }
+  },
+  {
+   "id": "hf-3",
+   "text": "I'm 17 and they told me I have heart failure",
+   "expected": {
+    "conditions": [
+     "heart failure"
+    ],
+    "age": 17,
+    "sex": null,
+    "pregnant": null,
+    "state": null,
+    "country": null
+   },
+   "labels": {
+    "NCT06518694": "ineligible",
+    "NCT07352891": "ineligible",
+    "NCT06979726": "ineligible",
+    "NCT07631780": "ineligible"
+   }
+  },
+  {
+   "id": "hard-1",
+   "text": "Asking for my husband, 62, who has CHF. We're near Austin, TX.",
+   "expected": {
+    "conditions": [
+     "heart failure"
+    ],
+    "age": 62,
+    "sex": "male",
+    "pregnant": null,
+    "state": "Texas",
+    "country": "United States"
+   },
+   "labels": {
+    "NCT06518694": "eligible",
+    "NCT07352891": "eligible",
+    "NCT06979726": "eligible",
+    "NCT07631780": "eligible"
+   }
+  },
+  {
+   "id": "hard-2",
+   "text": "not pregnant, 29, battling depression for years",
+   "expected": {
+    "conditions": [
+     "depression"
+    ],
+    "age": 29,
+    "sex": null,
+    "pregnant": false,
+    "state": null,
+    "country": null
+   },
+   "labels": {
+    "NCT06610305": "eligible",
+    "NCT06766526": "eligible",
+    "NCT06963021": "eligible",
+    "NCT06860958": "eligible"
+   }
+  },
+  {
+   "id": "hard-3",
+   "text": "My grandmother (91) has dementia and lives with us in the US",
+   "expected": {
+    "conditions": [
+     "alzheimer's disease"
+    ],
+    "age": 91,
+    "sex": "female",
+    "pregnant": null,
+    "state": null,
+    "country": "United States"
+   },
+   "labels": {
+    "NCT07781657": "ineligible",
+    "NCT06014424": "eligible",
+    "NCT06489548": "ineligible",
+    "NCT07496021": "ineligible"
+   }
+  },
+  {
+   "id": "hard-4",
+   "text": "Diagnosed with T2DM last year at age 45, I'm a woman, HbA1c is 8.2",
+   "expected": {
+    "conditions": [
+     "type 2 diabetes"
+    ],
+    "age": 45,
+    "sex": "female",
+    "pregnant": null,
+    "state": null,
+    "country": null
+   },
+   "labels": {
+    "NCT07546929": "eligible",
+    "NCT07409714": "ineligible",
+    "NCT06461377": "eligible",
+    "NCT07149610": "eligible"
+   }
+  },
+  {
+   "id": "hard-5",
+   "text": "Mi esposa tiene cáncer de mama, tiene 50 años, vivimos en México",
+   "expected": {
+    "conditions": [
+     "breast cancer"
+    ],
+    "age": 50,
+    "sex": "female",
+    "pregnant": null,
+    "state": null,
+    "country": "Mexico"
+   },
+   "labels": {
+    "NCT07958743": "eligible",
+    "NCT07776613": "eligible",
+    "NCT06552091": "eligible",
+    "NCT07441889": "eligible"
+   }
+  },
+  {
+   "id": "hard-6",
+   "text": "Kid has bad asthma attacks, he just turned 12",
+   "expected": {
+    "conditions": [
+     "asthma"
+    ],
+    "age": 12,
+    "sex": "male",
+    "pregnant": null,
+    "state": null,
+    "country": null
+   },
+   "labels": {
+    "NCT06785272": "eligible",
+    "NCT06216535": "ineligible",
+    "NCT07342803": "ineligible",
+    "NCT06612294": "ineligible"
+   }
+  }
+ ]
+}

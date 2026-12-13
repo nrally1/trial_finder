@@ -1,0 +1,41 @@
+{
+ "parser": "rules",
+ "cases": 26,
+ "parsing": {
+  "conditions": 0.962,
+  "age": 0.923,
+  "sex": 0.962,
+  "pregnant": 1.0,
+  "state": 1.0,
+  "country": 0.962
+ },
+ "parsing_all_fields": 0.968,
+ "retrieval_recall": 0.962,
+ "matching_with_expected_profile": {
+  "pairs": 104,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "tp": 58,
+  "fp": 0,
+  "fn": 0,
+  "tn": 46
+ },
+ "matching_end_to_end": {
+  "pairs": 104,
+  "accuracy": 0.9711538461538461,
+  "precision": 0.9508196721311475,
+  "recall": 1.0,
+  "tp": 58,
+  "fp": 3,
+  "fn": 0,
+  "tn": 43
+ },
+ "parse_misses": [
+  "hard-3: age expected 91, got None",
+  "hard-5: conditions expected ['breast cancer'], got []",
+  "hard-5: age expected 50, got None",
+  "hard-5: sex expected 'female', got None",
+  "hard-5: country expected 'Mexico', got None"
+ ]
+}

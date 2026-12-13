@@ -1,0 +1,10 @@
+# One-click deploy on Render's free tier: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: trial-finder
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ANTHROPIC_API_KEY   # optional; leave empty to use the free rule-based parser
+        sync: false

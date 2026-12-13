@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinical Trial Finder</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="notice" role="note">
+    <strong>Not medical advice.</strong> This tool gives general information only.
+    Each study team decides who can join. Please talk with your doctor before acting on anything here.
+  </div>
+
+  <main>
+    <h1>Find a clinical trial</h1>
+    <p class="lead">Describe your situation in your own words. Include your condition, age, sex and where you live if you're comfortable.</p>
+
+    <form id="search">
+      <label for="description" class="sr-only">Describe your situation</label>
+      <textarea id="description" rows="4" maxlength="2000"
+        placeholder="I'm a 55 year old woman in Ohio with type 2 diabetes."></textarea>
+      <div class="examples">
+        <span>Try:</span>
+        <button type="button" class="chip">My dad is 78 and has Alzheimer's. We live in New Jersey.</button>
+        <button type="button" class="chip">34F with breast cancer, currently pregnant, living in France</button>
+        <button type="button" class="chip">My daughter is 9 and has asthma. We're in Toronto.</button>
+      </div>
+      <button type="submit" id="go">Find trials</button>
+      <p class="privacy">We don't save what you type. It's used once to search, then discarded.</p>
+    </form>
+
+    <section id="understood" hidden></section>
+    <p id="error" role="alert" hidden></p>
+    <section id="results" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    Trial data from <a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a>,
+    a service of the U.S. National Library of Medicine. Not medical advice.
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
