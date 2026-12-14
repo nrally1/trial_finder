@@ -25,7 +25,8 @@ export function page(body: string, type: string, cache = "public, max-age=300"):
   return new Response(body, { headers: { "Content-Type": type, "Cache-Control": cache, ...SECURITY_HEADERS } });
 }
 
-export async function body<T = any>(req: Request): Promise<T> {
+/** Reads a small JSON body. Callers still check every field, since T only describes the shape we hope for. */
+export async function body<T = unknown>(req: Request): Promise<T> {
   if (Number(req.headers.get("Content-Length") ?? 0) > 32_000) throw new HttpError(413, "Request is too large.");
   try { return (await req.json()) as T; } catch { throw new HttpError(400, "Expected a JSON body."); }
 }

@@ -8,7 +8,7 @@ import type { Env } from "../env";
 import { HttpError, body, json } from "../http";
 import { LIMITS, take } from "../limits";
 import { clearCookie, endSession, startSession, visitorKey } from "../session";
-import { ALGS, verifyAssertion, verifyRegistration } from "../webauthn";
+import { ALGS, type AssertionResponse, type RegistrationResponse, verifyAssertion, verifyRegistration } from "../webauthn";
 
 function hostInfo(req: Request) {
   const url = new URL(req.url);
@@ -53,11 +53,11 @@ export async function registerOptions(req: Request, env: Env) {
 }
 
 export async function registerVerify(req: Request, env: Env) {
-  const b = await body<{ challengeId?: unknown; credential?: any }>(req);
+  const b = await body<{ challengeId?: unknown; credential?: unknown }>(req);
   const ch = await consumeChallenge(env, b.challengeId, "register");
   const { origin, rpId } = hostInfo(req);
   let cred;
-  try { cred = await verifyRegistration(b.credential, { challenge: ch.challenge, origin, rpId }); }
+  try { cred = await verifyRegistration(b.credential as RegistrationResponse, { challenge: ch.challenge, origin, rpId }); }
   catch { throw new HttpError(400, "We couldn't verify that passkey."); }
   const now = Date.now();
   await env.DB.batch([
@@ -75,7 +75,7 @@ export async function loginOptions(req: Request, env: Env) {
 }
 
 export async function loginVerify(req: Request, env: Env) {
-  const b = await body<{ challengeId?: unknown; credential?: any }>(req);
+  const b = await body<{ challengeId?: unknown; credential?: Partial<AssertionResponse> }>(req);
   const ch = await consumeChallenge(env, b.challengeId, "login");
   const credId = typeof b.credential?.id === "string" ? b.credential.id : "";
   const stored = await env.DB.prepare("SELECT user_id, public_key, counter FROM credentials WHERE id = ?")
@@ -84,9 +84,9 @@ export async function loginVerify(req: Request, env: Env) {
   const { origin, rpId } = hostInfo(req);
   let counter: number;
   try {
-    const handle = b.credential.response?.userHandle;
+    const handle = b.credential?.response?.userHandle;
     if (handle && handle !== stored.user_id) throw new Error("user mismatch");
-    ({ counter } = await verifyAssertion(b.credential, { challenge: ch.challenge, origin, rpId }, { publicKey: stored.public_key, counter: stored.counter }));
+    ({ counter } = await verifyAssertion(b.credential as AssertionResponse, { challenge: ch.challenge, origin, rpId }, { publicKey: stored.public_key, counter: stored.counter }));
   } catch { throw new HttpError(400, "We couldn't verify that passkey."); }
   await env.DB.prepare("UPDATE credentials SET counter = ? WHERE id = ?").bind(counter, credId).run();
   const user = await env.DB.prepare("SELECT name FROM users WHERE id = ?").bind(stored.user_id).first<{ name: string }>();

@@ -53,24 +53,34 @@ function normalizeCountry(v: string | null): string | null {
 }
 
 /** Turns whatever the model returned into a valid profile, filling gaps from the rules. */
-export function cleanProfile(raw: any, rules: PatientProfile): PatientProfile {
+export function cleanProfile(raw: unknown, rules: PatientProfile): PatientProfile {
+  const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   const p = emptyProfile();
-  const listed = Array.isArray(raw?.conditions) ? raw.conditions.filter((c: unknown) => typeof c === "string") : [];
+  const listed = Array.isArray(r.conditions) ? r.conditions.filter((c): c is string => typeof c === "string") : [];
   const mapped = canonicalConditions(listed.slice(0, 5));
   p.conditions = (mapped.length ? mapped : rules.conditions).slice(0, 5);
-  const age = typeof raw?.age === "number" && raw.age >= 0 && raw.age < 125 ? Math.floor(raw.age) : null;
+  const age = typeof r.age === "number" && r.age >= 0 && r.age < 125 ? Math.floor(r.age) : null;
   p.age = age ?? rules.age;
-  p.sex = raw?.sex === "female" || raw?.sex === "male" ? raw.sex : rules.sex;
-  p.pregnant = typeof raw?.pregnant === "boolean" ? raw.pregnant : rules.pregnant;
+  p.sex = r.sex === "female" || r.sex === "male" ? r.sex : rules.sex;
+  p.pregnant = typeof r.pregnant === "boolean" ? r.pregnant : rules.pregnant;
   if (p.sex === "male" && p.pregnant) p.pregnant = null;
-  p.healthy_volunteer = raw?.healthy_volunteer === true || rules.healthy_volunteer;
-  p.city = str(raw?.city) ?? rules.city;
-  p.state = normalizeState(str(raw?.state)) ?? rules.state;
-  p.country = normalizeCountry(str(raw?.country)) ?? rules.country;
+  p.healthy_volunteer = r.healthy_volunteer === true || rules.healthy_volunteer;
+  p.city = str(r.city) ?? rules.city;
+  p.state = normalizeState(str(r.state)) ?? rules.state;
+  p.country = normalizeCountry(str(r.country)) ?? rules.country;
   if (!p.country && p.state && Object.values(US_STATES).includes(p.state)) p.country = "United States";
-  const terms = Array.isArray(raw?.other_terms) ? raw.other_terms.map((t: unknown) => str(t, 40)).filter(Boolean) : [];
-  p.other_terms = [...new Set([...terms, ...rules.other_terms])].slice(0, 8) as string[];
+  const terms = Array.isArray(r.other_terms)
+    ? r.other_terms.map((t) => str(t, 40)).filter((t): t is string => t !== null)
+    : [];
+  p.other_terms = [...new Set([...terms, ...rules.other_terms])].slice(0, 8);
   return p;
+}
+
+/** The parts of a Workers AI chat answer we read. Older models put the text in response, newer ones in choices. */
+interface AiOutput {
+  response?: unknown;
+  choices?: { message?: { content?: unknown } }[];
+  usage?: { prompt_tokens?: number; completion_tokens?: number };
 }
 
 export interface AiResult { profile: PatientProfile; parser: "ai" | "rules"; neurons: number }
@@ -79,15 +89,16 @@ export async function parseWithAI(ai: Ai | undefined, text: string): Promise<AiR
   const rules = parseRules(text);
   if (!ai) return { profile: rules, parser: "rules", neurons: 0 };
   try {
-    const out: any = await ai.run(MODEL as any, {
+    // The model id and options aren't in the generated binding types, hence the casts on the call itself.
+    const out = (await ai.run(MODEL as any, {
       messages: [{ role: "system", content: SYSTEM }, { role: "user", content: text.slice(0, 2000) }],
       response_format: { type: "json_schema", json_schema: SCHEMA },
       max_tokens: 300,
       temperature: 0,
-    } as any);
+    } as any)) as AiOutput;
     const usage = out?.usage ?? {};
     const neurons = (usage.prompt_tokens ?? 900) * NEURONS_IN + (usage.completion_tokens ?? 120) * NEURONS_OUT;
-    let raw = out?.response ?? out?.choices?.[0]?.message?.content;
+    let raw: unknown = out?.response ?? out?.choices?.[0]?.message?.content;
     if (typeof raw === "string") raw = JSON.parse(raw);
     if (!raw || typeof raw !== "object") throw new Error("empty answer");
     return { profile: cleanProfile(raw, rules), parser: "ai", neurons };
