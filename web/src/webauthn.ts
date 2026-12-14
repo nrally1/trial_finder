@@ -8,7 +8,9 @@ import { b64url, equalBytes, fromB64url, sha256 } from "./crypto";
 
 // ---------- minimal CBOR decoder (maps, arrays, ints, byte/text strings, simple values) ----------
 
-export function decodeCbor(buf: Uint8Array): { value: any; length: number } {
+export type CborValue = number | string | boolean | null | Uint8Array | CborValue[] | Map<CborValue, CborValue>;
+
+export function decodeCbor(buf: Uint8Array): { value: CborValue; length: number } {
   let pos = 0;
   const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
   const readLen = (info: number): number => {
@@ -19,7 +21,7 @@ export function decodeCbor(buf: Uint8Array): { value: any; length: number } {
     if (info === 27) { const v = Number(view.getBigUint64(pos)); pos += 8; return v; }
     throw new Error("CBOR: indefinite lengths are not supported");
   };
-  const item = (): any => {
+  const item = (): CborValue => {
     if (pos >= buf.length) throw new Error("CBOR: unexpected end");
     const first = buf[pos++];
     const major = first >> 5, info = first & 31;
@@ -28,8 +30,8 @@ export function decodeCbor(buf: Uint8Array): { value: any; length: number } {
       case 1: return -1 - readLen(info);
       case 2: { const n = readLen(info); const v = buf.slice(pos, pos + n); pos += n; return v; }
       case 3: { const n = readLen(info); const v = new TextDecoder().decode(buf.subarray(pos, pos + n)); pos += n; return v; }
-      case 4: { const n = readLen(info); const a: any[] = []; for (let i = 0; i < n; i++) a.push(item()); return a; }
-      case 5: { const n = readLen(info); const m = new Map<any, any>(); for (let i = 0; i < n; i++) { const k = item(); m.set(k, item()); } return m; }
+      case 4: { const n = readLen(info); const a: CborValue[] = []; for (let i = 0; i < n; i++) a.push(item()); return a; }
+      case 5: { const n = readLen(info); const m = new Map<CborValue, CborValue>(); for (let i = 0; i < n; i++) { const k = item(); m.set(k, item()); } return m; }
       case 7:
         if (info === 20) return false;
         if (info === 21) return true;
@@ -67,22 +69,33 @@ export function parseAuthData(d: Uint8Array): AuthData {
   return out;
 }
 
+/** Narrows a decoded value to a map, or throws: untrusted input never reaches the checks below untyped. */
+function asMap(v: CborValue): Map<CborValue, CborValue> {
+  if (!(v instanceof Map)) throw new Error("expected a CBOR map");
+  return v;
+}
+
+function asBytes(v: CborValue | undefined): Uint8Array {
+  if (!(v instanceof Uint8Array)) throw new Error("expected CBOR bytes");
+  return v;
+}
+
 // ---------- COSE keys ----------
 
 export const ALGS = [-7, -8, -257]; // ES256, EdDSA, RS256
 
 async function importCose(coseBytes: Uint8Array): Promise<{ key: CryptoKey; alg: number }> {
-  const m: Map<number, any> = decodeCbor(coseBytes).value;
+  const m = asMap(decodeCbor(coseBytes).value);
   const kty = m.get(1), alg = m.get(3);
   if (kty === 2 && alg === -7) {
-    const jwk = { kty: "EC", crv: "P-256", x: b64url(m.get(-2)), y: b64url(m.get(-3)), ext: true };
+    const jwk = { kty: "EC", crv: "P-256", x: b64url(asBytes(m.get(-2))), y: b64url(asBytes(m.get(-3))), ext: true };
     return { alg, key: await crypto.subtle.importKey("jwk", jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]) };
   }
   if (kty === 1 && alg === -8) {
-    return { alg, key: await crypto.subtle.importKey("raw", m.get(-2), { name: "Ed25519" } as any, false, ["verify"]) };
+    return { alg, key: await crypto.subtle.importKey("raw", asBytes(m.get(-2)), { name: "Ed25519" }, false, ["verify"]) };
   }
   if (kty === 3 && alg === -257) {
-    const jwk = { kty: "RSA", n: b64url(m.get(-1)), e: b64url(m.get(-2)), alg: "RS256", ext: true };
+    const jwk = { kty: "RSA", n: b64url(asBytes(m.get(-1))), e: b64url(asBytes(m.get(-2))), alg: "RS256", ext: true };
     return { alg, key: await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]) };
   }
   throw new Error("unsupported key type");
@@ -108,7 +121,7 @@ export function derToRaw(der: Uint8Array): Uint8Array {
 async function verifySig(coseKey: Uint8Array, sig: Uint8Array, data: Uint8Array): Promise<boolean> {
   const { key, alg } = await importCose(coseKey);
   if (alg === -7) return crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, derToRaw(sig), data);
-  if (alg === -8) return crypto.subtle.verify({ name: "Ed25519" } as any, key, sig, data);
+  if (alg === -8) return crypto.subtle.verify({ name: "Ed25519" }, key, sig, data);
   return crypto.subtle.verify({ name: "RSASSA-PKCS1-v1_5" }, key, sig, data);
 }
 
@@ -136,8 +149,8 @@ export interface RegistrationResponse {
 export async function verifyRegistration(r: RegistrationResponse, exp: Expected) {
   const clientData = fromB64url(r.response.clientDataJSON);
   checkClientData(clientData, "webauthn.create", exp);
-  const att: Map<string, any> = decodeCbor(fromB64url(r.response.attestationObject)).value;
-  const auth = parseAuthData(att.get("authData"));
+  const att = asMap(decodeCbor(fromB64url(r.response.attestationObject)).value);
+  const auth = parseAuthData(asBytes(att.get("authData")));
   await checkRp(auth, exp.rpId);
   if (!auth.credentialId || !auth.publicKey) throw new Error("no credential in response");
   if (b64url(auth.credentialId) !== r.id) throw new Error("credential id mismatch");
