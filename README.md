@@ -58,7 +58,9 @@ flowchart LR
 
 | Path | Job |
 |---|---|
-| `web/src/index.ts` | Router, security headers, search flow, account and saved-search API |
+| `web/src/index.ts` | Router: maps each path to its handler |
+| `web/src/routes/` | Handlers: `search.ts` (match flow), `auth.ts` (passkeys), `account.ts` (health details, saved searches, deletion), `events.ts` (analytics) |
+| `web/src/http.ts`, `session.ts`, `env.ts` | Responses and security headers, session cookies, Worker bindings |
 | `web/src/parse.ts`, `profile.ts`, `vocab.ts` | Rule-based reader |
 | `web/src/ai.ts` | AI reader: prompt, JSON schema, validation, fallback |
 | `web/src/trials.ts`, `criteria.ts`, `match.ts` | Registry client, criteria simplifier, matcher |
